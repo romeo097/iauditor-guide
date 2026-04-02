@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>iAuditor — คู่มือสรุปฉบับย่อ</title>
+<style>
+  :root {
+    --primary: #1a73e8;
+    --primary-light: #e8f0fe;
+    --green: #1e8e3e;
+    --green-light: #e6f4ea;
+    --amber: #e37400;
+    --amber-light: #fef3e2;
+    --red: #c5221f;
+    --red-light: #fce8e6;
+    --purple: #7b1fa2;
+    --purple-light: #f3e5f5;
+    --gray: #5f6368;
+    --gray-light: #f1f3f4;
+    --border: #dadce0;
+    --text: #202124;
+    --text-muted: #5f6368;
+    --bg: #f8f9fa;
+    --white: #ffffff;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  .app-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 20px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .app-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+  .app-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .2s;
+  }
+  .tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+
+  /* Content */
+  .page { display: none; padding: 16px 16px 40px; max-width: 800px; margin: 0 auto; }
+  .page.active { display: block; }
+
+  /* Section label */
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin: 20px 0 10px;
+  }
+  .section-label:first-child { margin-top: 4px; }
+
+  /* Cards */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: background .15s;
+    min-height: 64px;
+  }
+  .card-header:active { background: var(--gray-light); }
+  .icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .icon-blue   { background: var(--primary-light); }
+  .icon-green  { background: var(--green-light); }
+  .icon-amber  { background: var(--amber-light); }
+  .icon-red    { background: var(--red-light); }
+  .icon-purple { background: var(--purple-light); }
+  .card-title  { font-size: 15px; font-weight: 600; color: var(--text); }
+  .card-sub    { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+  .chevron {
+    margin-left: auto; color: var(--text-muted); font-size: 11px;
+    transition: transform .25s; flex-shrink: 0;
+  }
+  .chevron.open { transform: rotate(180deg); }
+  .card-body {
+    border-top: 1px solid var(--border);
+    padding: 16px;
+    display: none;
+  }
+  .card-body.open { display: block; }
+
+  /* Steps */
+  .step { display: flex; gap: 12px; margin-bottom: 12px; }
+  .step:last-child { margin-bottom: 0; }
+  .step-num {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--gray-light); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; color: var(--text-muted);
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .step-text { font-size: 14px; color: var(--text); line-height: 1.6; }
+  .step-text strong { font-weight: 600; }
+
+  /* Tags */
+  .tag-row { margin: 8px 0; }
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 500;
+    padding: 3px 9px; border-radius: 20px; margin: 3px 3px 3px 0;
+  }
+  .tag-blue   { background: var(--primary-light); color: var(--primary); }
+  .tag-green  { background: var(--green-light);   color: var(--green); }
+  .tag-amber  { background: var(--amber-light);   color: var(--amber); }
+  .tag-red    { background: var(--red-light);     color: var(--red); }
+
+  /* Tip box */
+  .tip {
+    background: var(--amber-light);
+    border-left: 3px solid var(--amber);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #7a4f00;
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+
+  /* Score compare */
+  .score-compare {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 8px;
+    align-items: center;
+    margin: 8px 0 12px;
+  }
+  .score-box {
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .score-val { font-size: 28px; font-weight: 700; }
+  .score-lbl { font-size: 11px; margin-top: 2px; line-height: 1.3; }
+  .score-vs { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+
+  /* Export grid */
+  .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .export-card {
+    background: var(--gray-light);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .export-card-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .export-card-desc  { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+
+  /* Slides */
+  .slide-item {
+    background: var(--gray-light);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .slide-num-badge {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: var(--primary); color: white;
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .slide-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .slide-desc  { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+
+  /* Script */
+  .script-block {
+    border-left: 3px solid var(--primary);
+    background: var(--primary-light);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #1a1a2e;
+    line-height: 1.6;
+  }
+  .script-label {
+    font-size: 11px; font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+
+  /* Q&A */
+  .qa-item { margin-bottom: 14px; }
+  .qa-q {
+    font-size: 14px; font-weight: 600; color: var(--text);
+    margin-bottom: 6px;
+    display: flex; gap: 8px;
+  }
+  .qa-badge {
+    background: var(--red-light); color: var(--red);
+    border-radius: 6px; padding: 0 7px;
+    font-size: 11px; font-weight: 700; flex-shrink: 0;
+    display: flex; align-items: center;
+  }
+  .qa-a {
+    font-size: 13px; color: var(--text-muted); line-height: 1.6;
+    padding-left: 14px;
+    border-left: 2px solid var(--border);
+  }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
+
+  /* Analytics metrics */
+  .analytics-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8px; margin-bottom: 12px;
+  }
+  .analytics-card {
+    background: var(--gray-light);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .analytics-icon { font-size: 20px; margin-bottom: 4px; }
+  .analytics-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .analytics-desc  { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+
+  /* KPI summary bar */
+  .kpi-bar {
+    display: flex; gap: 8px; margin-bottom: 14px;
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+  .kpi-item {
+    flex-shrink: 0;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    text-align: center;
+    min-width: 100px;
+  }
+  .kpi-val { font-size: 22px; font-weight: 700; color: var(--primary); }
+  .kpi-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Highlight box */
+  .highlight {
+    background: var(--green-light);
+    border: 1px solid #a8d5b5;
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 13px; color: #0d5c24; line-height: 1.5;
+    margin: 10px 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="app-title">SafetyCulture (iAuditor)</div>
+  <div class="app-subtitle">คู่มือสรุปฉบับย่อ — ครอบคลุมการตั้งค่า · Export · นำเสนอ · Q&A</div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('features', this)">⚙️ ฟีเจอร์หลัก</button>
+  <button class="tab-btn" onclick="switchTab('export', this)">📤 Export</button>
+  <button class="tab-btn" onclick="switchTab('present', this)">🎯 นำเสนอ</button>
+  <button class="tab-btn" onclick="switchTab('script', this)">🎤 สคริปต์</button>
+  <button class="tab-btn" onclick="switchTab('qa', this)">❓ Q&A</button>
+</div>
+
+<!-- TAB 1: Features -->
+<div id="tab-features" class="page active">
+
+  <div class="section-label">4 ฟีเจอร์หลักของ iAuditor</div>
+
+  <!-- Smart Logic -->
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-blue">⚙️</div>
+      <div style="flex:1">
+        <div class="card-title">Smart Logic</div>
+        <div class="card-sub">ตรรกะอัจฉริยะ — บังคับเมื่อเจอความผิดปกติ</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">ไปที่หน้าแก้ไข Template → คลิกที่คำตอบ เช่น <strong>"Fail"</strong> → เลือก <strong>Add Logic</strong></div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">เลือก Action ที่ต้องการตั้งค่า:</div>
+      </div>
+      <div class="tag-row" style="padding-left:36px">
+        <span class="tag tag-blue">Require Photo</span>
+        <span class="tag tag-blue">Require Note</span>
+        <span class="tag tag-blue">Show Sub-questions</span>
+      </div>
+      <div style="font-size:13px;color:var(--text-muted);padding-left:36px;margin:8px 0 0;line-height:1.7">
+        <strong style="color:var(--text)">Require Photo</strong> — บังคับถ่ายรูปยืนยัน กดข้ามไม่ได้<br>
+        <strong style="color:var(--text)">Require Note</strong> — บังคับเขียนคำอธิบายว่าผิดปกติอย่างไร<br>
+        <strong style="color:var(--text)">Show Sub-questions</strong> — แสดงคำถามย่อย เช่น "แจ้งผู้จัดการแล้วหรือยัง?"
+      </div>
+      <div class="tip">💡 หัวใจสำคัญ: ทำให้ผู้ตรวจ <strong>"เลี่ยงไม่ได้"</strong> เมื่อเจอความผิดปกติ</div>
+    </div>
+  </div>
+
+  <!-- Scoring -->
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-amber">📊</div>
+      <div style="flex:1">
+        <div class="card-title">Scoring</div>
+        <div class="card-sub">ระบบคะแนนความเสี่ยง — ถ่วงน้ำหนักตามความสำคัญ</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div style="font-size:13px;color:var(--text-muted);margin-bottom:12px">
+        ใช้ <strong style="color:var(--text)">Weighted Scoring</strong> กำหนดคะแนนดิบให้แต่ละหัวข้อตามระดับความเสี่ยง
+      </div>
+      <div class="score-compare">
+        <div class="score-box" style="background:var(--red-light)">
+          <div class="score-val" style="color:var(--red)">10</div>
+          <div class="score-lbl" style="color:#c5221f">ทางหนีไฟ<br>ถูกปิดกั้น</div>
+        </div>
+        <div class="score-vs">vs</div>
+        <div class="score-box" style="background:var(--green-light)">
+          <div class="score-val" style="color:var(--green)">1</div>
+          <div class="score-lbl" style="color:var(--green)">พื้นสะอาด</div>
+        </div>
+      </div>
+      <div class="tip">💡 ถ้าข้อ 10 คะแนนตก (Fail) → เปอร์เซ็นต์ความปลอดภัยจะลดฮวบ → ผู้บริหารรู้ทันทีว่า Critical Issue ที่ต้องแก้ด่วน</div>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-green">✅</div>
+      <div style="flex:1">
+        <div class="card-title">Actions</div>
+        <div class="card-sub">มอบหมายงานอัตโนมัติ — ติดตามได้ในระบบเดียว</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">เมื่อพบปัญหา → กดไอคอน <strong>Action</strong> (รูปนาฬิกา / เครื่องหมายถูก) ในข้อนั้น</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">ระบุรายละเอียด:</div>
+      </div>
+      <div class="tag-row" style="padding-left:36px;margin-bottom:8px">
+        <span class="tag tag-green">Assignee</span>
+        <span class="tag tag-amber">Due Date</span>
+        <span class="tag tag-red">Priority</span>
+      </div>
+      <div class="step" style="margin-top:4px">
+        <div class="step-num">3</div>
+        <div class="step-text">ระบบส่ง <strong>Notification</strong> ไปหาผู้รับผิดชอบอัตโนมัติ ติดตามสถานะได้แบบ Real-time</div>
+      </div>
+      <div class="highlight">✅ ไม่ต้องเดินไปบอก หรือพิมพ์ไลน์สั่งงานแยกต่างหากอีกต่อไป</div>
+    </div>
+  </div>
+
+  <!-- Analytics -->
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-purple">📈</div>
+      <div style="flex:1">
+        <div class="card-title">Analytics</div>
+        <div class="card-sub">วิเคราะห์แนวโน้มปัญหา — ดีที่สุดหลังใช้งาน 1+ เดือน</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="analytics-grid">
+        <div class="analytics-card">
+          <div class="analytics-icon">📉</div>
+          <div class="analytics-title">Failed Items Trends</div>
+          <div class="analytics-desc">ข้อไหนตกบ่อยที่สุด ควรแก้ที่ต้นเหตุ</div>
+        </div>
+        <div class="analytics-card">
+          <div class="analytics-icon">🏪</div>
+          <div class="analytics-title">Performance by Site</div>
+          <div class="analytics-desc">เปรียบเทียบระหว่างสาขาหรือกะ (เช้า/ดึก)</div>
+        </div>
+        <div class="analytics-card">
+          <div class="analytics-icon">⭐</div>
+          <div class="analytics-title">Average Score</div>
+          <div class="analytics-desc">คะแนนเฉลี่ยดีขึ้นหรือแย่ลงจากเดือนก่อน?</div>
+        </div>
+        <div class="analytics-card">
+          <div class="analytics-icon">⏱️</div>
+          <div class="analytics-title">Time to Resolve</div>
+          <div class="analytics-desc">แต่ละแผนกใช้กี่วันในการปิดงาน?</div>
+        </div>
+      </div>
+      <div class="tip">💡 หลังใช้งาน 1 เดือน เมนู Analytics จะเป็น "ขุมทรัพย์" ข้อมูลสำหรับตัดสินใจเชิงบริหาร</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TAB 2: Export -->
+<div id="tab-export" class="page">
+
+  <div class="section-label">2 วิธีหลักในการ Export</div>
+
+  <div class="export-grid">
+    <div class="export-card" style="border-left:3px solid var(--primary)">
+      <div class="export-card-title">📄 PDF / Word</div>
+      <div class="export-card-desc">เน้นความสวยงาม พร้อมเสนอผู้บริหารได้ทันที กราฟและ KPI มาในไฟล์เดียว</div>
+    </div>
+    <div class="export-card" style="border-left:3px solid var(--purple)">
+      <div class="export-card-title">📊 Power BI / Tableau</div>
+      <div class="export-card-desc">Dashboard Real-time อัปเดตอัตโนมัติ Drill-down ดูรูปหลักฐานได้เลย</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-blue">📄</div>
+      <div style="flex:1">
+        <div class="card-title">Export เป็น PDF</div>
+        <div class="card-sub">วิธีที่ง่ายที่สุด เหมาะสำหรับประชุมบริหาร</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">เปิด Web Platform → เมนู <strong>Analytics</strong></div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">เลือกช่วงเวลา เช่น <strong>Last 30 Days</strong></div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">กดปุ่ม <strong>Export</strong> (มุมขวาบน) → เลือก <strong>PDF</strong></div>
+      </div>
+      <div class="highlight">✅ ระบบรวมกราฟทั้งหมด: คะแนนเฉลี่ย · Failed Items · สถานะ Actions มาให้ในไฟล์เดียว</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-purple">📊</div>
+      <div style="flex:1">
+        <div class="card-title">Power BI / Tableau Integration</div>
+        <div class="card-sub">สำหรับองค์กรหลายสาขา — Dashboard Real-time</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">ใช้ <strong>Connector</strong> ของ SafetyCulture เชื่อมกับ Power BI / Tableau</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">ข้อมูลอัปเดตอัตโนมัติทุกครั้งที่มีการส่งรายงาน</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">คลิก <strong>Drill-down</strong> ดูรูปภาพหลักฐานจากหน้าจอ Dashboard ได้เลย</div>
+      </div>
+      <div class="tip">💡 ไม่ต้องเสียเวลา Export ไฟล์ทุกเดือน ข้อมูลพร้อมแสดงบนจอในห้องประชุมตลอดเวลา</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TAB 3: Present -->
+<div id="tab-present" class="page">
+
+  <div class="section-label">3 หัวข้อสำคัญที่ต้องเน้นในที่ประชุม</div>
+
+  <div class="kpi-bar">
+    <div class="kpi-item">
+      <div class="kpi-val" style="color:var(--red)">Top 3</div>
+      <div class="kpi-lbl">Failed Items</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-val" style="color:var(--green)">%</div>
+      <div class="kpi-lbl">Closure Rate</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-val" style="color:var(--amber)">🏪</div>
+      <div class="kpi-lbl">Site Compare</div>
+    </div>
+  </div>
+
+  <div class="section-label">โครงสร้าง Executive Summary Slides</div>
+
+  <div class="slide-item">
+    <div class="slide-num-badge">1</div>
+    <div>
+      <div class="slide-title">ภาพรวมการดำเนินงาน (Operational Overview)</div>
+      <div class="slide-desc">จำนวนการตรวจสอบทั้งหมด · คะแนนความปลอดภัยเฉลี่ย (%) · Action Closure Rate (%)</div>
+    </div>
+  </div>
+
+  <div class="slide-item">
+    <div class="slide-num-badge">2</div>
+    <div>
+      <div class="slide-title">ประเด็นสำคัญที่พบ (Key Findings)</div>
+      <div class="slide-desc">Top 3 ปัญหาที่พบบ่อย + High-Risk Alert ที่ต้องรีบจัดการ</div>
+    </div>
+  </div>
+
+  <div class="slide-item">
+    <div class="slide-num-badge">3</div>
+    <div>
+      <div class="slide-title">การวิเคราะห์แนวโน้ม (Data Insights)</div>
+      <div class="slide-desc">สาขาคะแนนสูงสุด · ช่วงเวลาที่มีปัญหามาก · ประโยชน์จากระบบดิจิทัล</div>
+    </div>
+  </div>
+
+  <div class="slide-item">
+    <div class="slide-num-badge">4</div>
+    <div>
+      <div class="slide-title">แผนการดำเนินงานเดือนถัดไป (Next Steps)</div>
+      <div class="slide-desc">หัวข้อที่จะเน้น · จัดอบรมโซนปัญหา · ขยายการใช้งานแผนกใหม่</div>
+    </div>
+  </div>
+
+  <div class="tip" style="margin-top:12px">
+    💡 เพิ่มรูปภาพ <strong>Before & After</strong> จากเมนู Actions 1–2 เคส จะช่วยให้ผู้บริหารประทับใจในความรวดเร็วของทีมงาน
+  </div>
+
+</div>
+
+<!-- TAB 4: Script -->
+<div id="tab-script" class="page">
+
+  <div class="section-label">สคริปต์คำพูด 4 ช่วงหลัก</div>
+
+  <div class="script-block">
+    <div class="script-label">ช่วงที่ 1 — เกริ่นนำ (The Context)</div>
+    "สวัสดีครับทุกท่าน วันนี้ผมขอสรุปภาพรวมการตรวจสอบคุณภาพและความปลอดภัยของคลังสินค้าประจำเดือน <strong>[ระบุเดือน]</strong> โดยในเดือนนี้เราได้เปลี่ยนมาใช้ระบบดิจิทัล SafetyCulture (iAuditor) อย่างเต็มตัว เพื่อให้เราเห็นสถานะหน้างานแบบ Real-time มากขึ้นครับ"
+  </div>
+
+  <div class="script-block">
+    <div class="script-label">ช่วงที่ 2 — ตัวเลขสำคัญ (Key Metrics)</div>
+    "ในเดือนที่ผ่านมา เราทำการตรวจสอบไปทั้งสิ้น <strong>[X] ครั้ง</strong> คะแนนความปลอดภัยเฉลี่ยอยู่ที่ <strong>[X]%</strong> และมี Action Closure Rate สูงถึง <strong>[X]%</strong> หมายความว่าเมื่อเราตรวจพบปัญหา ทีมงานสามารถปิดงานได้ทันทีโดยไม่ต้องรอรายงานกระดาษเหมือนเมื่อก่อนครับ"
+  </div>
+
+  <div class="script-block">
+    <div class="script-label">ช่วงที่ 3 — ปัญหาและแนวโน้ม (Insights)</div>
+    "จากข้อมูล Analytics พบว่า Top 3 Issue ที่เราพบซ้ำซากคือ <strong>[ระบุปัญหา]</strong> ซึ่งมักจะเกิดขึ้นในช่วง <strong>[ระบุช่วงเวลา]</strong> ข้อมูลนี้ช่วยให้เราไม่ต้องสุ่มตรวจไปเรื่อยๆ แต่สามารถพุ่งเป้าไปแก้ปัญหาที่ต้นเหตุ (Root Cause) ได้ตรงจุดครับ"
+  </div>
+
+  <div class="script-block">
+    <div class="script-label">ช่วงที่ 4 — สรุปและแผนงาน (Next Steps)</div>
+    "สรุปภาพรวมเดือนแรก ระบบ iAuditor ช่วยให้เราลดเวลาทำเอกสารลงได้ <strong>[X] ชั่วโมง</strong> ในเดือนหน้า ผมตั้งเป้าจะยกระดับคะแนนในโซน <strong>[ระบุโซน]</strong> ให้เพิ่มขึ้นอีก <strong>[X]%</strong> โดยจะนำข้อมูลภาพถ่ายจากแอปมาใช้เป็นสื่อการสอนพนักงานหน้างานครับ"
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-amber">💡</div>
+      <div style="flex:1">
+        <div class="card-title">เคล็ดลับสำหรับผู้นำเสนอ</div>
+        <div class="card-sub">เทคนิคเพิ่มความน่าเชื่อถือในที่ประชุม</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="step">
+        <div class="step-num">✦</div>
+        <div class="step-text">เมื่อพูดถึงปัญหา → รีบพูดถึง <strong>"ทางออก"</strong> หรือ <strong>"สิ่งที่แก้ไขไปแล้ว"</strong> ทันที ไม่ให้ดูเหมือนมาบ่น</div>
+      </div>
+      <div class="step">
+        <div class="step-num">✦</div>
+        <div class="step-text">โชว์รูป <strong>Before & After</strong> พร้อมพูดว่า "ทีมซ่อมบำรุงใช้เวลาเพียง [X] ชั่วโมงในการแก้ไข"</div>
+      </div>
+      <div class="step">
+        <div class="step-num">✦</div>
+        <div class="step-text">ถ้าไม่มีตัวเลขในมือ → บอกว่า <strong>"ขออนุญาตดึงจาก Dashboard ส่งให้หลังประชุม"</strong> โชว์ว่าระบบตรวจสอบได้จริง</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TAB 5: Q&A -->
+<div id="tab-qa" class="page">
+
+  <div class="section-label">4 คำถามยอดฮิตจากผู้บริหาร พร้อมแนวทางตอบ</div>
+
+  <div class="card">
+    <div class="qa-item" style="padding:14px 16px">
+      <div class="qa-q">
+        <span class="qa-badge">Q1</span>
+        ระบบนี้ช่วยลดค่าใช้จ่ายหรือเพิ่มกำไรได้อย่างไร?
+      </div>
+      <div class="qa-a">ระบบ iAuditor ช่วยลด <strong>"ต้นทุนแฝง"</strong> เช่น ลดเวลาทำรายงานกระดาษ [X] ชม./เดือน ทำให้หัวหน้างานมีเวลาคุมหน้างานมากขึ้น และการตรวจพบความเสี่ยงล่วงหน้า ช่วยลดโอกาสเกิดอุบัติเหตุ ซึ่งมูลค่าความเสียหายสูงกว่าค่าระบบหลายเท่าครับ</div>
+    </div>
+
+    <div class="divider" style="margin:0 16px"></div>
+
+    <div class="qa-item" style="padding:14px 16px">
+      <div class="qa-q">
+        <span class="qa-badge">Q2</span>
+        ข้อมูลเชื่อถือได้แค่ไหน? พนักงานแค่กด "ผ่าน" ส่งๆ หรือเปล่า?
+      </div>
+      <div class="qa-a">มีการตั้ง <strong>Smart Logic</strong> ครับ — หากตอบ "ผ่าน" ในหัวข้อสำคัญ ระบบจะสุ่มบังคับให้ถ่ายรูปยืนยัน พร้อมบันทึก <strong>Timestamp + GPS</strong> จริงขณะตรวจ ตรวจสอบย้อนกลับได้ว่ามีการตรวจหน้างานจริงในช่วงเวลานั้นครับ</div>
+    </div>
+
+    <div class="divider" style="margin:0 16px"></div>
+
+    <div class="qa-item" style="padding:14px 16px">
+      <div class="qa-q">
+        <span class="qa-badge">Q3</span>
+        ทำไม Failed Items ถึงดูเยอะจัง เดือนก่อนไม่เห็นเยอะขนาดนี้?
+      </div>
+      <div class="qa-a">เป็นเพราะระบบใหม่ทำให้เรา <strong>"มองเห็นปัญหาได้ละเอียดขึ้น"</strong> ครับ รายงานกระดาษเดิมสรุปภาพรวมกว้างๆ แต่ iAuditor บังคับเช็กทีละจุดพร้อมรูปถ่าย ตัวเลขที่เพิ่มขึ้นจึงไม่ใช่ว่าเราแย่ลง แต่คือการเจอ "ความจริง" เพื่อนำไปแก้ไขให้ตรงจุดครับ</div>
+    </div>
+
+    <div class="divider" style="margin:0 16px"></div>
+
+    <div class="qa-item" style="padding:14px 16px">
+      <div class="qa-q">
+        <span class="qa-badge">Q4</span>
+        พนักงานหน้างานบ่นไหมว่าใช้งานยากหรือเสียเวลาเพิ่มขึ้น?
+      </div>
+      <div class="qa-a">ช่วงแรกมีการปรับตัวบ้างครับ แต่หลัง 1–2 สัปดาห์ พนักงานส่วนใหญ่ชอบมากกว่าเดิม เพราะไม่ต้องพกสมุดจด ไม่ต้องพิมพ์รายงานในคอมตอนเลิกงาน ถ่ายรูปเสร็จกดส่งได้ทันทีจากมือถือ ลดภาระงานซ้ำซ้อนให้เขาครับ</div>
+    </div>
+  </div>
+
+  <div class="tip" style="margin-top:4px">
+    💡 <strong>ทริคเด็ด:</strong> ถ้าผู้บริหารถามแล้วไม่มีตัวเลขในมือ → ตอบว่า <em>"ขออนุญาตดึงข้อมูลจาก Dashboard Analytics ส่งให้หลังจบประชุมนะครับ"</em> — แสดงให้เห็นว่าระบบตรวจสอบได้ทุกอย่างจริงๆ
+  </div>
+
+</div>
+
+<script>
+  function switchTab(id, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function toggle(header) {
+    const body = header.nextElementSibling;
+    const chev = header.querySelector('.chevron');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    chev.classList.toggle('open', !isOpen);
+  }
+</script>
+
+</body>
+</html>
