@@ -570,6 +570,210 @@
     </div>
   </div>
 
+  <div class="section-label">การดึงข้อมูล Actions เป็น CSV — 4 วิธี</div>
+
+  <div class="export-grid" style="margin-bottom:14px">
+    <div class="export-card" style="border-left:3px solid var(--green)">
+      <div class="export-card-title">🖥️ Web App Export</div>
+      <div class="export-card-desc">ง่ายที่สุด เหมาะสำหรับดึงข้อมูลครั้งคราว ไม่ต้องเขียนโค้ด</div>
+    </div>
+    <div class="export-card" style="border-left:3px solid var(--primary)">
+      <div class="export-card-title">📊 Analytics Report</div>
+      <div class="export-card-desc">ดึงจาก Dashboard ที่กรองข้อมูลตามต้องการแล้ว</div>
+    </div>
+    <div class="export-card" style="border-left:3px solid var(--purple)">
+      <div class="export-card-title">🤖 API Automation</div>
+      <div class="export-card-desc">เหมาะสำหรับดึงข้อมูลอัตโนมัติตามรอบ ต้องมี API Token</div>
+    </div>
+    <div class="export-card" style="border-left:3px solid var(--amber)">
+      <div class="export-card-title">⚙️ Bulk Data Export</div>
+      <div class="export-card-desc">ตั้งค่า Export อัตโนมัติผ่าน Settings → Integrations</div>
+    </div>
+  </div>
+
+  <!-- Method 1 -->
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-green">🖥️</div>
+      <div style="flex:1">
+        <div class="card-title">วิธีที่ 1 — Export จาก Web App โดยตรง</div>
+        <div class="card-sub">ง่ายที่สุด · ไม่ต้องเขียนโค้ด · เหมาะสำหรับดึงข้อมูลครั้งคราว</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">เข้าสู่ระบบที่ <strong>app.safetyculture.com</strong></div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">ไปที่เมนู <strong>Actions</strong> (แถบด้านซ้าย)</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">กรองข้อมูลตามที่ต้องการ เช่น <strong>วันที่ · สถานะ · ผู้รับผิดชอบ</strong></div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-text">คลิกปุ่ม <strong>Export</strong> หรือ <strong>Download</strong> → เลือก <strong>CSV</strong></div>
+      </div>
+      <div class="highlight">✅ เหมาะสำหรับดึงข้อมูลย้อนหลังเพื่อนำไปวิเคราะห์ใน Excel หรือ Power BI</div>
+    </div>
+  </div>
+
+  <!-- Method 2 -->
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-blue">📊</div>
+      <div style="flex:1">
+        <div class="card-title">วิธีที่ 2 — ผ่าน Analytics / Reports</div>
+        <div class="card-sub">ดึงจาก Dashboard ที่กรองและ Filter แล้ว</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">ไปที่เมนู <strong>Analytics</strong></div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">เลือก Report ที่แสดงข้อมูล <strong>Actions</strong> (เช่น Actions Overview Dashboard)</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">คลิก <strong>Export</strong> → เลือกรูปแบบ <strong>CSV</strong></div>
+      </div>
+      <div class="tip">💡 วิธีนี้ดีกว่าวิธีที่ 1 เพราะได้ข้อมูลที่กรองตาม Filter Bar แล้ว เช่น เฉพาะ Overdue หรือเฉพาะ High Priority</div>
+    </div>
+  </div>
+
+  <!-- Method 3: API -->
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-purple">🤖</div>
+      <div style="flex:1">
+        <div class="card-title">วิธีที่ 3 — ผ่าน API (สำหรับ Automation)</div>
+        <div class="card-sub">ดึงข้อมูลอัตโนมัติด้วย Python · ต้องมี API Token</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">ไปที่ <strong>Account Settings → API Tokens</strong> → สร้าง Token ใหม่</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">เรียก API Endpoint ด้วย HTTP GET Request:</div>
+      </div>
+
+      <div style="background:#1e1e2e;border-radius:8px;padding:12px 14px;margin:8px 0;font-family:'SF Mono','Courier New',monospace;font-size:12px;color:#cdd6f4;line-height:1.8;overflow-x:auto">
+        <span style="color:#89b4fa">GET</span> <span style="color:#a6e3a1">https://api.safetyculture.io/audits/v1/actions</span><br>
+        <span style="color:#f9e2af">Authorization:</span> <span style="color:#cdd6f4">Bearer YOUR_API_TOKEN</span>
+      </div>
+
+      <div class="step" style="margin-top:10px">
+        <div class="step-num">3</div>
+        <div class="step-text">ใช้ Python Script ดึงข้อมูลและบันทึกเป็น CSV:</div>
+      </div>
+
+      <div style="background:#1e1e2e;border-radius:8px;padding:12px 14px;margin:8px 0;font-family:'SF Mono','Courier New',monospace;font-size:11px;color:#cdd6f4;line-height:1.9;overflow-x:auto">
+        <span style="color:#cba6f7">import</span> <span style="color:#cdd6f4">requests</span><br>
+        <span style="color:#cba6f7">import</span> <span style="color:#cdd6f4">pandas</span> <span style="color:#cba6f7">as</span> <span style="color:#cdd6f4">pd</span><br><br>
+        <span style="color:#f9e2af">headers</span> <span style="color:#89dceb">=</span> {<span style="color:#a6e3a1">"Authorization"</span>: <span style="color:#a6e3a1">"Bearer YOUR_API_TOKEN"</span>}<br>
+        <span style="color:#f9e2af">response</span> <span style="color:#89dceb">=</span> requests.<span style="color:#89b4fa">get</span>(<span style="color:#a6e3a1">"https://api.safetyculture.io/audits/v1/actions"</span>, headers=headers)<br>
+        <span style="color:#f9e2af">data</span> <span style="color:#89dceb">=</span> response.<span style="color:#89b4fa">json</span>()<br>
+        <span style="color:#f9e2af">df</span> <span style="color:#89dceb">=</span> pd.<span style="color:#89b4fa">DataFrame</span>(data[<span style="color:#a6e3a1">'actions'</span>])<br>
+        df.<span style="color:#89b4fa">to_csv</span>(<span style="color:#a6e3a1">'actions.csv'</span>, index=<span style="color:#fab387">False</span>)
+      </div>
+
+      <div style="background:var(--red-light);border-left:3px solid var(--red);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:10px 12px;font-size:12px;color:#7f1717;margin-top:8px">
+        ⚠️ <strong>ห้าม</strong> commit API Token ลง Git หรือแชร์ในที่สาธารณะ — ควรเก็บไว้ใน Environment Variable หรือ Secret Manager
+      </div>
+      <div class="tip">💡 เหมาะสำหรับตั้ง Cron Job ดึงข้อมูลทุกวันอัตโนมัติ ส่งเข้า Power BI หรือ SharePoint</div>
+    </div>
+  </div>
+
+  <!-- Method 4: Bulk Export -->
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-amber">⚙️</div>
+      <div style="flex:1">
+        <div class="card-title">วิธีที่ 4 — Data Export (Bulk Export)</div>
+        <div class="card-sub">Settings → Integrations → Data Export · ตั้งค่าครั้งเดียวใช้ได้ตลอด</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">ไปที่ <strong>Settings → Integrations → Data Export</strong></div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">เลือก <strong>Actions</strong> เป็น Data Type ที่ต้องการ Export</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">เลือกรูปแบบ: <strong>Automatic</strong> (ส่งไป Destination อัตโนมัติ) หรือ <strong>Manual</strong> (กด Download เอง)</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-text">ดาวน์โหลดไฟล์ CSV ที่ได้</div>
+      </div>
+      <div class="highlight">✅ วิธีนี้เหมาะสำหรับองค์กรที่ต้องการ Export ข้อมูลสม่ำเสมอ เช่น ทุกสัปดาห์ โดยไม่ต้องเขียนโค้ด</div>
+    </div>
+  </div>
+
+  <!-- Comparison table -->
+  <div class="section-label">เปรียบเทียบ 4 วิธี — เลือกให้เหมาะกับการใช้งาน</div>
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-blue">⚖️</div>
+      <div style="flex:1">
+        <div class="card-title">สรุปเปรียบเทียบ 4 วิธี</div>
+        <div class="card-sub">ความง่าย · ความอัตโนมัติ · ความยืดหยุ่น</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <table class="table-simple">
+        <tr>
+          <th>วิธี</th>
+          <th>ง่าย</th>
+          <th>Auto</th>
+          <th>เหมาะกับ</th>
+        </tr>
+        <tr>
+          <td>🖥️ Web App Export</td>
+          <td style="color:var(--green);font-weight:700">⭐⭐⭐</td>
+          <td style="color:var(--red)">❌</td>
+          <td style="font-size:11px">ดึงข้อมูลครั้งคราว</td>
+        </tr>
+        <tr>
+          <td>📊 Analytics Report</td>
+          <td style="color:var(--green);font-weight:700">⭐⭐⭐</td>
+          <td style="color:var(--red)">❌</td>
+          <td style="font-size:11px">ดึงพร้อม Filter แล้ว</td>
+        </tr>
+        <tr>
+          <td>🤖 API + Python</td>
+          <td style="color:var(--amber);font-weight:700">⭐</td>
+          <td style="color:var(--green);font-weight:700">✅</td>
+          <td style="font-size:11px">Automation / Cron Job</td>
+        </tr>
+        <tr>
+          <td>⚙️ Bulk Data Export</td>
+          <td style="color:var(--green);font-weight:700">⭐⭐</td>
+          <td style="color:var(--green);font-weight:700">✅</td>
+          <td style="font-size:11px">Export สม่ำเสมอ ไม่ต้องโค้ด</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
 </div>
 
 <!-- TAB 3: Present -->
