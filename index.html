@@ -3,1058 +3,1095 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Microsoft 365 Audit App — Blueprint</title>
+<title>iAuditor — คู่มือสรุปฉบับย่อ</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+  :root {
+    --primary: #1a73e8;
+    --primary-light: #e8f0fe;
+    --green: #1e8e3e;
+    --green-light: #e6f4ea;
+    --amber: #e37400;
+    --amber-light: #fef3e2;
+    --red: #c5221f;
+    --red-light: #fce8e6;
+    --purple: #7b1fa2;
+    --purple-light: #f3e5f5;
+    --gray: #5f6368;
+    --gray-light: #f1f3f4;
+    --border: #dadce0;
+    --text: #202124;
+    --text-muted: #5f6368;
+    --bg: #f8f9fa;
+    --white: #ffffff;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
 
-:root {
-  --ms-blue: #0078D4;
-  --ms-blue-dark: #005A9E;
-  --ms-blue-light: #EFF6FC;
-  --ms-purple: #7719AA;
-  --ms-purple-light: #F3E7F9;
-  --pa-blue: #742774; /* PowerApps */
-  --pa-light: #F5E6F5;
-  --pbi-gold: #F2C811; /* Power BI */
-  --pbi-dark: #C09A00;
-  --pbi-light: #FEFAE6;
-  --az-blue: #0089D6;   /* Azure */
-  --az-dark: #003F6C;
-  --az-light: #E5F3FB;
-  --green: #107C10;
-  --green-light: #DFF6DD;
-  --red: #D13438;
-  --red-light: #FDE7E9;
-  --amber: #FFB900;
-  --amber-light: #FFF4CE;
-  --gray-50: #F8F9FA;
-  --gray-100: #F3F2F1;
-  --gray-200: #EDEBE9;
-  --gray-300: #D2D0CE;
-  --gray-500: #605E5C;
-  --gray-700: #3B3A39;
-  --gray-900: #201F1E;
-  --white: #FFFFFF;
-  --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
-  --shadow-md: 0 4px 12px rgba(0,0,0,.1);
-}
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
-* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
 
-body {
-  font-family: 'IBM Plex Sans Thai', -apple-system, sans-serif;
-  background: var(--gray-50);
-  color: var(--gray-900);
-  font-size: 14px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
+  /* Header */
+  .app-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 20px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .app-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+  .app-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
 
-/* ═══ HEADER ═══ */
-.header {
-  background: linear-gradient(135deg, #003F6C 0%, #0078D4 60%, #742774 100%);
-  padding: 28px 24px 24px;
-  color: #fff;
-  position: relative;
-  overflow: hidden;
-}
-.header::before {
-  content: '';
-  position: absolute; inset: 0;
-  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-}
-.header-inner { position: relative; max-width: 900px; margin: 0 auto; }
-.header-badge {
-  display: inline-flex; align-items: center; gap: 6px;
-  background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.2);
-  border-radius: 20px; padding: 4px 12px; font-size: 11px; font-weight: 600;
-  margin-bottom: 10px; letter-spacing: .04em;
-}
-.header-title { font-size: 22px; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.3px; }
-.header-sub { font-size: 13px; color: rgba(255,255,255,.75); margin-bottom: 16px; }
-.header-tags { display: flex; flex-wrap: wrap; gap: 7px; }
-.htag {
-  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
-  border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 500;
-}
+  /* Chart mock */
+  .chart-wrap { display: flex; align-items: flex-end; gap: 6px; height: 80px; margin: 12px 0 4px; }
+  .chart-bar { flex: 1; border-radius: 4px 4px 0 0; position: relative; cursor: pointer; transition: opacity .15s; }
+  .chart-bar:hover { opacity: .8; }
+  .chart-bar-label { position: absolute; bottom: -18px; left: 0; right: 0; font-size: 10px; color: var(--text-muted); text-align: center; }
+  .chart-bar-val { position: absolute; top: -18px; left: 0; right: 0; font-size: 10px; font-weight: 700; text-align: center; }
+  .pie-row { display: flex; gap: 12px; align-items: center; margin: 10px 0; }
+  .pie-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .pie-label { font-size: 12px; color: var(--text); flex: 1; }
+  .pie-count { font-size: 13px; font-weight: 700; }
+  .pie-pct { font-size: 11px; color: var(--text-muted); margin-left: 4px; }
+  .info-box {
+    background: var(--primary-light);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 10px 12px; font-size: 13px; color: #003c8f;
+    margin-top: 10px; line-height: 1.5;
+  }
+  .info-box strong { font-weight: 600; }
+  .stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 10px 0; }
+  .stat-box { background: var(--gray-light); border-radius: var(--radius-sm); padding: 10px; text-align: center; }
+  .stat-val { font-size: 22px; font-weight: 800; }
+  .stat-lbl { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+  .hu-card { background: var(--gray-light); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 8px; }
+  .hu-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+  .hu-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+  .hu-meta { font-size: 11px; color: var(--text-muted); margin-top: 6px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .hu-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 8px; }
+  .table-simple { width: 100%; border-collapse: collapse; font-size: 12px; margin: 10px 0; }
+  .table-simple th { background: var(--gray-light); padding: 7px 10px; text-align: left; font-weight: 700; border: 1px solid var(--border); font-size: 11px; color: var(--text-muted); }
+  .table-simple td { padding: 7px 10px; border: 1px solid var(--border); }
+  .table-simple tr:nth-child(even) td { background: var(--gray-light); }
 
-/* ═══ TABS ═══ */
-.tabs {
-  background: var(--white); border-bottom: 2px solid var(--gray-200);
-  display: flex; overflow-x: auto; -webkit-overflow-scrolling: touch;
-  scrollbar-width: none; position: sticky; top: 0; z-index: 50;
-}
-.tabs::-webkit-scrollbar { display: none; }
-.tab {
-  flex-shrink: 0; padding: 13px 18px;
-  font-size: 13px; font-weight: 600; color: var(--gray-500);
-  background: none; border: none; border-bottom: 3px solid transparent;
-  cursor: pointer; white-space: nowrap; font-family: inherit;
-  margin-bottom: -2px; transition: color .15s;
-}
-.tab.active { color: var(--ms-blue); border-bottom-color: var(--ms-blue); }
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .2s;
+  }
+  .tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
 
-/* ═══ CONTENT ═══ */
-.content { max-width: 900px; margin: 0 auto; padding: 20px 16px 60px; }
-.page { display: none; }
-.page.active { display: block; }
+  /* Content */
+  .page { display: none; padding: 16px 16px 40px; max-width: 800px; margin: 0 auto; }
+  .page.active { display: block; }
 
-/* ═══ SECTION LABELS ═══ */
-.sec-label {
-  font-size: 10px; font-weight: 700; color: var(--gray-500);
-  text-transform: uppercase; letter-spacing: .1em;
-  margin: 20px 0 10px;
-}
-.sec-label:first-child { margin-top: 4px; }
+  /* Section label */
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin: 20px 0 10px;
+  }
+  .section-label:first-child { margin-top: 4px; }
 
-/* ═══ CARDS ═══ */
-.card {
-  background: var(--white); border: 1px solid var(--gray-200);
-  border-radius: 10px; margin-bottom: 12px;
-  box-shadow: var(--shadow-sm); overflow: hidden;
-}
-.card-header {
-  display: flex; align-items: center; gap: 12px;
-  padding: 14px 16px; cursor: pointer;
-  min-height: 60px;
-}
-.card-header:active { background: var(--gray-50); }
-.card-icon {
-  width: 38px; height: 38px; border-radius: 9px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 18px; flex-shrink: 0;
-}
-.card-title { font-size: 14px; font-weight: 700; color: var(--gray-900); }
-.card-sub { font-size: 12px; color: var(--gray-500); margin-top: 1px; }
-.chev { margin-left: auto; color: var(--gray-300); font-size: 11px; transition: transform .2s; flex-shrink: 0; }
-.chev.open { transform: rotate(180deg); }
-.card-body { border-top: 1px solid var(--gray-200); padding: 16px; display: none; }
-.card-body.open { display: block; }
+  /* Cards */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: background .15s;
+    min-height: 64px;
+  }
+  .card-header:active { background: var(--gray-light); }
+  .icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .icon-blue   { background: var(--primary-light); }
+  .icon-green  { background: var(--green-light); }
+  .icon-amber  { background: var(--amber-light); }
+  .icon-red    { background: var(--red-light); }
+  .icon-purple { background: var(--purple-light); }
+  .card-title  { font-size: 15px; font-weight: 600; color: var(--text); }
+  .card-sub    { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+  .chevron {
+    margin-left: auto; color: var(--text-muted); font-size: 11px;
+    transition: transform .25s; flex-shrink: 0;
+  }
+  .chevron.open { transform: rotate(180deg); }
+  .card-body {
+    border-top: 1px solid var(--border);
+    padding: 16px;
+    display: none;
+  }
+  .card-body.open { display: block; }
 
-/* ═══ ARCH DIAGRAM ═══ */
-.arch-flow {
-  display: flex; align-items: stretch; gap: 0;
-  margin: 4px 0 16px; overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-.arch-node {
-  flex: 1; min-width: 140px;
-  border-radius: 10px; padding: 14px 12px;
-  text-align: center; position: relative;
-}
-.arch-arrow {
-  display: flex; align-items: center; padding: 0 4px; flex-shrink: 0;
-}
-.arch-arrow::after { content: '→'; font-size: 18px; color: var(--gray-300); }
-.arch-logo { font-size: 24px; margin-bottom: 6px; }
-.arch-product { font-size: 11px; font-weight: 700; margin-bottom: 3px; }
-.arch-role { font-size: 10px; line-height: 1.4; }
-.an-pa { background: var(--pa-light); border: 1.5px solid #c47fc4; }
-.an-pa .arch-product { color: var(--pa-blue); }
-.an-sp { background: var(--ms-blue-light); border: 1.5px solid #90c9f0; }
-.an-sp .arch-product { color: var(--ms-blue-dark); }
-.an-az { background: var(--az-light); border: 1.5px solid #80c8eb; }
-.an-az .arch-product { color: var(--az-dark); }
-.an-pbi { background: var(--pbi-light); border: 1.5px solid #e8d400; }
-.an-pbi .arch-product { color: var(--pbi-dark); }
-.an-teams { background: var(--ms-purple-light); border: 1.5px solid #b57ec4; }
-.an-teams .arch-product { color: var(--ms-purple); }
+  /* Steps */
+  .step { display: flex; gap: 12px; margin-bottom: 12px; }
+  .step:last-child { margin-bottom: 0; }
+  .step-num {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--gray-light); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; color: var(--text-muted);
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .step-text { font-size: 14px; color: var(--text); line-height: 1.6; }
+  .step-text strong { font-weight: 600; }
 
-/* ═══ FEATURE GRID ═══ */
-.feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-.feat-card {
-  border-radius: 9px; padding: 13px;
-  border: 1px solid var(--gray-200);
-}
-.feat-icon { font-size: 20px; margin-bottom: 7px; }
-.feat-title { font-size: 12px; font-weight: 700; margin-bottom: 4px; }
-.feat-desc { font-size: 11px; color: var(--gray-500); line-height: 1.5; }
-.feat-tag {
-  display: inline-block; margin-top: 6px;
-  font-size: 10px; font-weight: 700; padding: 2px 7px;
-  border-radius: 8px;
-}
+  /* Tags */
+  .tag-row { margin: 8px 0; }
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 500;
+    padding: 3px 9px; border-radius: 20px; margin: 3px 3px 3px 0;
+  }
+  .tag-blue   { background: var(--primary-light); color: var(--primary); }
+  .tag-green  { background: var(--green-light);   color: var(--green); }
+  .tag-amber  { background: var(--amber-light);   color: var(--amber); }
+  .tag-red    { background: var(--red-light);     color: var(--red); }
 
-/* ═══ COMPARE TABLE ═══ */
-.cmp-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-.cmp-table th {
-  padding: 9px 10px; text-align: center; font-weight: 700;
-  border: 1px solid var(--gray-200); font-size: 11px;
-}
-.cmp-table td {
-  padding: 9px 10px; border: 1px solid var(--gray-200);
-  vertical-align: middle;
-}
-.cmp-table .td-feature { font-weight: 600; color: var(--gray-700); }
-.th-ia { background: #00B294; color: #fff; }
-.th-ms { background: var(--ms-blue); color: #fff; }
-.th-feat { background: var(--gray-100); }
-.cell-yes { text-align: center; color: var(--green); font-weight: 700; }
-.cell-no  { text-align: center; color: var(--red); font-weight: 700; }
-.cell-par { text-align: center; color: var(--amber); font-weight: 700; }
-.row-alt { background: var(--gray-50); }
+  /* Tip box */
+  .tip {
+    background: var(--amber-light);
+    border-left: 3px solid var(--amber);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #7a4f00;
+    margin-top: 12px;
+    line-height: 1.5;
+  }
 
-/* ═══ COST TABLE ═══ */
-.cost-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-.cost-card {
-  border-radius: 9px; padding: 14px;
-  border: 2px solid transparent;
-}
-.cost-ia { background: #E8FFF9; border-color: #00B294; }
-.cost-ms { background: var(--ms-blue-light); border-color: var(--ms-blue); }
-.cost-title { font-size: 12px; font-weight: 700; margin-bottom: 8px; }
-.cost-price { font-size: 22px; font-weight: 800; line-height: 1; }
-.cost-unit { font-size: 11px; color: var(--gray-500); margin-top: 2px; }
-.cost-items { margin-top: 10px; }
-.cost-item { font-size: 11px; color: var(--gray-700); padding: 3px 0; border-bottom: 1px solid rgba(0,0,0,.06); }
-.cost-item:last-child { border: none; }
-.cost-total { font-size: 14px; font-weight: 800; margin-top: 8px; padding-top: 8px; border-top: 2px solid rgba(0,0,0,.1); }
+  /* Score compare */
+  .score-compare {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 8px;
+    align-items: center;
+    margin: 8px 0 12px;
+  }
+  .score-box {
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .score-val { font-size: 28px; font-weight: 700; }
+  .score-lbl { font-size: 11px; margin-top: 2px; line-height: 1.3; }
+  .score-vs { font-size: 13px; color: var(--text-muted); font-weight: 500; }
 
-/* ═══ TIMELINE ═══ */
-.timeline { position: relative; padding-left: 28px; }
-.timeline::before {
-  content: ''; position: absolute; left: 9px; top: 6px; bottom: 0;
-  width: 2px; background: var(--gray-200);
-}
-.tl-item { position: relative; margin-bottom: 18px; }
-.tl-dot {
-  position: absolute; left: -22px; top: 4px;
-  width: 14px; height: 14px; border-radius: 50%;
-  border: 2px solid var(--white); box-shadow: 0 0 0 2px currentColor;
-}
-.tl-phase { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 3px; }
-.tl-title { font-size: 13px; font-weight: 700; color: var(--gray-900); margin-bottom: 4px; }
-.tl-items { font-size: 12px; color: var(--gray-500); line-height: 1.7; }
-.tl-week { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 8px; display: inline-block; margin-top: 4px; }
+  /* Export grid */
+  .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .export-card {
+    background: var(--gray-light);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .export-card-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .export-card-desc  { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
 
-/* ═══ FLOW STEPS ═══ */
-.flow-steps { display: flex; flex-direction: column; gap: 0; }
-.flow-step {
-  display: flex; gap: 14px; align-items: flex-start;
-  padding: 12px 0; border-bottom: 1px dashed var(--gray-200);
-}
-.flow-step:last-child { border: none; }
-.flow-num {
-  width: 28px; height: 28px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 12px; font-weight: 700; color: #fff; flex-shrink: 0; margin-top: 1px;
-}
-.flow-body { flex: 1; }
-.flow-title { font-size: 13px; font-weight: 700; color: var(--gray-900); margin-bottom: 3px; }
-.flow-desc { font-size: 12px; color: var(--gray-500); line-height: 1.5; }
-.flow-tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 6px; margin-top: 5px; }
+  /* Slides */
+  .slide-item {
+    background: var(--gray-light);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .slide-num-badge {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: var(--primary); color: white;
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .slide-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .slide-desc  { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
 
-/* ═══ USER ROLES ═══ */
-.role-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-.role-card { border-radius: 9px; padding: 13px; border: 1px solid var(--gray-200); text-align: center; }
-.role-emoji { font-size: 28px; margin-bottom: 6px; }
-.role-count { font-size: 22px; font-weight: 800; }
-.role-label { font-size: 12px; font-weight: 700; margin-top: 2px; }
-.role-desc { font-size: 11px; color: var(--gray-500); margin-top: 4px; line-height: 1.4; }
-.role-perms { margin-top: 8px; }
-.perm { font-size: 10px; padding: 2px 6px; border-radius: 6px; display: inline-block; margin: 2px; font-weight: 600; }
+  /* Script */
+  .script-block {
+    border-left: 3px solid var(--primary);
+    background: var(--primary-light);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #1a1a2e;
+    line-height: 1.6;
+  }
+  .script-label {
+    font-size: 11px; font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
 
-/* ═══ HIGHLIGHT BOX ═══ */
-.hbox {
-  border-radius: 9px; padding: 12px 14px;
-  font-size: 13px; line-height: 1.6; margin-bottom: 12px;
-}
-.hbox-blue { background: var(--ms-blue-light); border-left: 3px solid var(--ms-blue); color: #003a6e; }
-.hbox-green { background: var(--green-light); border-left: 3px solid var(--green); color: #0a4a0a; }
-.hbox-amber { background: var(--amber-light); border-left: 3px solid var(--amber); color: #7a5400; }
-.hbox-red { background: var(--red-light); border-left: 3px solid var(--red); color: #7a1a1a; }
-.hbox strong { font-weight: 700; }
-.divider { border: none; border-top: 1px solid var(--gray-200); margin: 14px 0; }
+  /* Q&A */
+  .qa-item { margin-bottom: 14px; }
+  .qa-q {
+    font-size: 14px; font-weight: 600; color: var(--text);
+    margin-bottom: 6px;
+    display: flex; gap: 8px;
+  }
+  .qa-badge {
+    background: var(--red-light); color: var(--red);
+    border-radius: 6px; padding: 0 7px;
+    font-size: 11px; font-weight: 700; flex-shrink: 0;
+    display: flex; align-items: center;
+  }
+  .qa-a {
+    font-size: 13px; color: var(--text-muted); line-height: 1.6;
+    padding-left: 14px;
+    border-left: 2px solid var(--border);
+  }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
 
-/* ═══ NOTIFICATION FLOW ═══ */
-.notif-chain {
-  display: flex; align-items: center; gap: 0;
-  background: var(--gray-50); border-radius: 10px;
-  padding: 14px; margin: 10px 0; overflow-x: auto;
-}
-.notif-node {
-  flex-shrink: 0; background: var(--white);
-  border: 1px solid var(--gray-200); border-radius: 9px;
-  padding: 10px 12px; text-align: center; min-width: 100px;
-}
-.notif-arrow { flex-shrink: 0; color: var(--ms-blue); font-size: 16px; padding: 0 6px; }
-.notif-icon { font-size: 20px; margin-bottom: 4px; }
-.notif-label { font-size: 11px; font-weight: 700; color: var(--gray-900); }
-.notif-sub { font-size: 10px; color: var(--gray-500); margin-top: 2px; }
+  /* Analytics metrics */
+  .analytics-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8px; margin-bottom: 12px;
+  }
+  .analytics-card {
+    background: var(--gray-light);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .analytics-icon { font-size: 20px; margin-bottom: 4px; }
+  .analytics-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .analytics-desc  { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
 
-/* ═══ DECISION TABLE ═══ */
-.decision-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start; }
-.dec-q { width: 40px; height: 40px; border-radius: 50%; background: var(--ms-blue); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; margin-top: 2px; }
-.dec-body { flex: 1; }
-.dec-q-text { font-size: 13px; font-weight: 700; color: var(--gray-900); margin-bottom: 4px; }
-.dec-ans { font-size: 12px; color: var(--gray-600); line-height: 1.5; }
-.dec-rec { font-size: 12px; font-weight: 700; margin-top: 5px; padding: 4px 10px; border-radius: 7px; display: inline-block; }
+  /* KPI summary bar */
+  .kpi-bar {
+    display: flex; gap: 8px; margin-bottom: 14px;
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+  .kpi-item {
+    flex-shrink: 0;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    text-align: center;
+    min-width: 100px;
+  }
+  .kpi-val { font-size: 22px; font-weight: 700; color: var(--primary); }
+  .kpi-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Highlight box */
+  .highlight {
+    background: var(--green-light);
+    border: 1px solid #a8d5b5;
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 13px; color: #0d5c24; line-height: 1.5;
+    margin: 10px 0;
+  }
 </style>
 </head>
 <body>
 
-<!-- HEADER -->
-<div class="header">
-  <div class="header-inner">
-    <div class="header-badge">🏗️ Solution Blueprint</div>
-    <div class="header-title">Microsoft 365 Audit App<br>เทียบเท่า iAuditor</div>
-    <div class="header-sub">สร้างบน PowerApps · Azure Databricks · Power BI · Teams</div>
-    <div class="header-tags">
-      <span class="htag">👥 200 Users</span>
-      <span class="htag">📱 20 Input Users</span>
-      <span class="htag">👁️ 30 Review Users</span>
-      <span class="htag">⚡ Real-time Notification</span>
-      <span class="htag">📊 Live KPI Dashboard</span>
-    </div>
-  </div>
+<div class="app-header">
+  <div class="app-title">SafetyCulture (iAuditor)</div>
+  <div class="app-subtitle">คู่มือสรุปฉบับย่อ — ฟีเจอร์หลัก · Export · นำเสนอ · Q&A · Actions Dashboard · Heads Up</div>
 </div>
 
-<!-- TABS -->
 <div class="tabs">
-  <button class="tab active" onclick="sw('arch',this)">🏗️ Architecture</button>
-  <button class="tab" onclick="sw('users',this)">👥 Users & Roles</button>
-  <button class="tab" onclick="sw('flow',this)">⚡ Data Flow</button>
-  <button class="tab" onclick="sw('notif',this)">🔔 Notification</button>
-  <button class="tab" onclick="sw('compare',this)">⚖️ vs iAuditor</button>
-  <button class="tab" onclick="sw('roadmap',this)">🗺️ Roadmap</button>
-  <button class="tab" onclick="sw('cost',this)">💰 Cost</button>
+  <button class="tab-btn active" onclick="switchTab('features', this)">⚙️ ฟีเจอร์หลัก</button>
+  <button class="tab-btn" onclick="switchTab('export', this)">📤 Export</button>
+  <button class="tab-btn" onclick="switchTab('present', this)">🎯 นำเสนอ</button>
+  <button class="tab-btn" onclick="switchTab('script', this)">🎤 สคริปต์</button>
+  <button class="tab-btn" onclick="switchTab('qa', this)">❓ Q&A</button>
+  <button class="tab-btn" onclick="switchTab('actions', this)">📊 Actions Dashboard</button>
+  <button class="tab-btn" onclick="switchTab('headsup', this)">📣 Heads Up</button>
 </div>
 
-<div class="content">
+<!-- TAB 1: Features -->
+<div id="tab-features" class="page active">
 
-<!-- ════════ PAGE 1: ARCHITECTURE ════════ -->
-<div id="tab-arch" class="page active">
+  <div class="section-label">4 ฟีเจอร์หลักของ iAuditor</div>
 
-  <div class="sec-label">System Architecture Overview</div>
-
-  <!-- Arch Flow -->
+  <!-- Smart Logic -->
   <div class="card">
-    <div class="card-header" onclick="tog(this)">
-      <div class="card-icon" style="background:#EFF6FC">🏛️</div>
-      <div>
-        <div class="card-title">Microsoft 365 Tech Stack</div>
-        <div class="card-sub">เทียบเท่า iAuditor ด้วยเครื่องมือที่มีอยู่แล้ว</div>
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-blue">⚙️</div>
+      <div style="flex:1">
+        <div class="card-title">Smart Logic</div>
+        <div class="card-sub">ตรรกะอัจฉริยะ — บังคับเมื่อเจอความผิดปกติ</div>
       </div>
-      <span class="chev">▼</span>
+      <span class="chevron">▼</span>
     </div>
     <div class="card-body">
-      <div class="arch-flow">
-        <div class="arch-node an-pa">
-          <div class="arch-logo">📱</div>
-          <div class="arch-product">PowerApps</div>
-          <div class="arch-role" style="color:#742774">Mobile App<br>ถ่ายรูป · GPS<br>Inspection Form</div>
-        </div>
-        <div class="arch-arrow"></div>
-        <div class="arch-node an-sp">
-          <div class="arch-logo">📁</div>
-          <div class="arch-product">SharePoint / Dataverse</div>
-          <div class="arch-role" style="color:#005A9E">Storage<br>รูปภาพ · ข้อมูล<br>Real-time DB</div>
-        </div>
-        <div class="arch-arrow"></div>
-        <div class="arch-node an-az">
-          <div class="arch-logo">⚙️</div>
-          <div class="arch-product">Azure Databricks</div>
-          <div class="arch-role" style="color:#003F6C">Processing<br>Scoring Engine<br>Analytics ETL</div>
-        </div>
-        <div class="arch-arrow"></div>
-        <div class="arch-node an-pbi">
-          <div class="arch-logo">📊</div>
-          <div class="arch-product">Power BI</div>
-          <div class="arch-role" style="color:#7A6200">KPI Dashboard<br>Real-time Report<br>Ranking</div>
-        </div>
-        <div class="arch-arrow"></div>
-        <div class="arch-node an-teams">
-          <div class="arch-logo">💬</div>
-          <div class="arch-product">Teams / Power Automate</div>
-          <div class="arch-role" style="color:#7719AA">Notification<br>Approval Flow<br>Alert</div>
-        </div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">ไปที่หน้าแก้ไข Template → คลิกที่คำตอบ เช่น <strong>"Fail"</strong> → เลือก <strong>Add Logic</strong></div>
       </div>
-      <div class="hbox hbox-green">
-        ✅ <strong>ข้อได้เปรียบ:</strong> ทุก Component อยู่ใน Microsoft 365 License ที่องค์กรมีอยู่แล้ว ไม่ต้องจ่ายค่า iAuditor SaaS เพิ่ม
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">เลือก Action ที่ต้องการตั้งค่า:</div>
       </div>
+      <div class="tag-row" style="padding-left:36px">
+        <span class="tag tag-blue">Require Photo</span>
+        <span class="tag tag-blue">Require Note</span>
+        <span class="tag tag-blue">Show Sub-questions</span>
+      </div>
+      <div style="font-size:13px;color:var(--text-muted);padding-left:36px;margin:8px 0 0;line-height:1.7">
+        <strong style="color:var(--text)">Require Photo</strong> — บังคับถ่ายรูปยืนยัน กดข้ามไม่ได้<br>
+        <strong style="color:var(--text)">Require Note</strong> — บังคับเขียนคำอธิบายว่าผิดปกติอย่างไร<br>
+        <strong style="color:var(--text)">Show Sub-questions</strong> — แสดงคำถามย่อย เช่น "แจ้งผู้จัดการแล้วหรือยัง?"
+      </div>
+      <div class="tip">💡 หัวใจสำคัญ: ทำให้ผู้ตรวจ <strong>"เลี่ยงไม่ได้"</strong> เมื่อเจอความผิดปกติ</div>
     </div>
   </div>
 
-  <!-- Component Detail -->
-  <div class="sec-label">รายละเอียดแต่ละ Component</div>
-
+  <!-- Scoring -->
   <div class="card">
-    <div class="card-header" onclick="tog(this)">
-      <div class="card-icon" style="background:var(--pa-light)">📱</div>
-      <div>
-        <div class="card-title" style="color:var(--pa-blue)">PowerApps — Mobile Inspection App</div>
-        <div class="card-sub">แทน iAuditor Mobile App (สำหรับ 20 Input Users)</div>
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-amber">📊</div>
+      <div style="flex:1">
+        <div class="card-title">Scoring</div>
+        <div class="card-sub">ระบบคะแนนความเสี่ยง — ถ่วงน้ำหนักตามความสำคัญ</div>
       </div>
-      <span class="chev">▼</span>
+      <span class="chevron">▼</span>
     </div>
     <div class="card-body">
-      <div class="feat-grid">
-        <div class="feat-card" style="background:var(--pa-light);border-color:#c47fc4">
-          <div class="feat-icon">📷</div>
-          <div class="feat-title">Photo Capture + GPS</div>
-          <div class="feat-desc">ถ่ายรูปหลักฐานได้โดยตรงใน App พร้อม GPS Auto-tag ตำแหน่งสาขา</div>
-          <span class="feat-tag" style="background:var(--pa-light);color:var(--pa-blue)">PowerApps Camera Control</span>
+      <div style="font-size:13px;color:var(--text-muted);margin-bottom:12px">
+        ใช้ <strong style="color:var(--text)">Weighted Scoring</strong> กำหนดคะแนนดิบให้แต่ละหัวข้อตามระดับความเสี่ยง
+      </div>
+      <div class="score-compare">
+        <div class="score-box" style="background:var(--red-light)">
+          <div class="score-val" style="color:var(--red)">10</div>
+          <div class="score-lbl" style="color:#c5221f">ทางหนีไฟ<br>ถูกปิดกั้น</div>
         </div>
-        <div class="feat-card" style="background:var(--pa-light);border-color:#c47fc4">
-          <div class="feat-icon">📋</div>
-          <div class="feat-title">Inspection Form</div>
-          <div class="feat-desc">สร้าง Form ตรวจสอบแบบ Dynamic พร้อม Conditional Logic (ถ้า Fail → บังคับถ่ายรูป)</div>
-          <span class="feat-tag" style="background:var(--pa-light);color:var(--pa-blue)">Canvas App</span>
-        </div>
-        <div class="feat-card" style="background:var(--pa-light);border-color:#c47fc4">
-          <div class="feat-icon">📴</div>
-          <div class="feat-title">Offline Mode</div>
-          <div class="feat-desc">บันทึกข้อมูลได้แม้ไม่มี Internet จะ Sync อัตโนมัติเมื่อกลับมา Online</div>
-          <span class="feat-tag" style="background:var(--pa-light);color:var(--pa-blue)">Offline-first Design</span>
-        </div>
-        <div class="feat-card" style="background:var(--pa-light);border-color:#c47fc4">
-          <div class="feat-icon">⭐</div>
-          <div class="feat-title">Weighted Scoring</div>
-          <div class="feat-desc">คำนวณคะแนนอัตโนมัติตาม Weight ที่กำหนด เหมือน iAuditor Scoring ทุกประการ</div>
-          <span class="feat-tag" style="background:var(--pa-light);color:var(--pa-blue)">Formula Engine</span>
+        <div class="score-vs">vs</div>
+        <div class="score-box" style="background:var(--green-light)">
+          <div class="score-val" style="color:var(--green)">1</div>
+          <div class="score-lbl" style="color:var(--green)">พื้นสะอาด</div>
         </div>
       </div>
-      <div class="hbox hbox-amber">
-        ⚠️ <strong>ข้อจำกัด:</strong> PowerApps ต้องการ License P1 หรือ P2 สำหรับฟีเจอร์ Premium Connector (Dataverse, GPS) — ตรวจสอบ License ปัจจุบันก่อน
-      </div>
+      <div class="tip">💡 ถ้าข้อ 10 คะแนนตก (Fail) → เปอร์เซ็นต์ความปลอดภัยจะลดฮวบ → ผู้บริหารรู้ทันทีว่า Critical Issue ที่ต้องแก้ด่วน</div>
     </div>
   </div>
 
+  <!-- Actions -->
   <div class="card">
-    <div class="card-header" onclick="tog(this)">
-      <div class="card-icon" style="background:var(--az-light)">⚙️</div>
-      <div>
-        <div class="card-title" style="color:var(--az-dark)">Azure Databricks — Processing Engine</div>
-        <div class="card-sub">หัวใจของระบบ — คำนวณ Score, วิเคราะห์ Trend, ตรวจจับ Anomaly</div>
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-green">✅</div>
+      <div style="flex:1">
+        <div class="card-title">Actions</div>
+        <div class="card-sub">มอบหมายงานอัตโนมัติ — ติดตามได้ในระบบเดียว</div>
       </div>
-      <span class="chev">▼</span>
+      <span class="chevron">▼</span>
     </div>
     <div class="card-body">
-      <div class="feat-grid">
-        <div class="feat-card" style="background:var(--az-light);border-color:#80c8eb">
-          <div class="feat-icon">🔢</div>
-          <div class="feat-title">Scoring Calculation</div>
-          <div class="feat-desc">คำนวณ Weighted Score แบบ Batch ทุก 5 นาที และ Real-time เมื่อมีการ Submit</div>
-          <span class="feat-tag" style="background:var(--az-light);color:var(--az-dark)">Spark Streaming</span>
-        </div>
-        <div class="feat-card" style="background:var(--az-light);border-color:#80c8eb">
-          <div class="feat-icon">🚨</div>
-          <div class="feat-title">Anomaly Detection</div>
-          <div class="feat-desc">ตรวจจับสาขาที่คะแนนตกฮวบ &gt;10% หรือพบ Critical Issue อัตโนมัติ</div>
-          <span class="feat-tag" style="background:var(--az-light);color:var(--az-dark)">MLflow / Rules Engine</span>
-        </div>
-        <div class="feat-card" style="background:var(--az-light);border-color:#80c8eb">
-          <div class="feat-icon">📈</div>
-          <div class="feat-title">Trend Analysis</div>
-          <div class="feat-desc">วิเคราะห์แนวโน้ม 3-12 เดือน เปรียบเทียบรายสาขา รายภาค รายผู้ตรวจ</div>
-          <span class="feat-tag" style="background:var(--az-light);color:var(--az-dark)">Delta Lake</span>
-        </div>
-        <div class="feat-card" style="background:var(--az-light);border-color:#80c8eb">
-          <div class="feat-icon">🔗</div>
-          <div class="feat-title">Data Integration</div>
-          <div class="feat-desc">รับข้อมูลจาก Transaction Sale, Inventory, Stock Loss เชื่อมกับ Inspection</div>
-          <span class="feat-tag" style="background:var(--az-light);color:var(--az-dark)">Azure Data Factory</span>
-        </div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">เมื่อพบปัญหา → กดไอคอน <strong>Action</strong> (รูปนาฬิกา / เครื่องหมายถูก) ในข้อนั้น</div>
       </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">ระบุรายละเอียด:</div>
+      </div>
+      <div class="tag-row" style="padding-left:36px;margin-bottom:8px">
+        <span class="tag tag-green">Assignee</span>
+        <span class="tag tag-amber">Due Date</span>
+        <span class="tag tag-red">Priority</span>
+      </div>
+      <div class="step" style="margin-top:4px">
+        <div class="step-num">3</div>
+        <div class="step-text">ระบบส่ง <strong>Notification</strong> ไปหาผู้รับผิดชอบอัตโนมัติ ติดตามสถานะได้แบบ Real-time</div>
+      </div>
+      <div class="highlight">✅ ไม่ต้องเดินไปบอก หรือพิมพ์ไลน์สั่งงานแยกต่างหากอีกต่อไป</div>
     </div>
   </div>
 
+  <!-- Analytics -->
   <div class="card">
-    <div class="card-header" onclick="tog(this)">
-      <div class="card-icon" style="background:var(--pbi-light)">📊</div>
-      <div>
-        <div class="card-title" style="color:var(--pbi-dark)">Power BI — KPI Dashboard Real-time</div>
-        <div class="card-sub">แทน iAuditor Analytics Dashboard (สำหรับ Review Users & ผู้บริหาร)</div>
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-purple">📈</div>
+      <div style="flex:1">
+        <div class="card-title">Analytics</div>
+        <div class="card-sub">วิเคราะห์แนวโน้มปัญหา — ดีที่สุดหลังใช้งาน 1+ เดือน</div>
       </div>
-      <span class="chev">▼</span>
+      <span class="chevron">▼</span>
     </div>
     <div class="card-body">
-      <div class="feat-grid">
-        <div class="feat-card" style="background:var(--pbi-light);border-color:#e8d400">
-          <div class="feat-icon">⏱️</div>
-          <div class="feat-title">Real-time Streaming</div>
-          <div class="feat-desc">Dashboard อัปเดตทันทีทุกครั้งที่ Inspector Submit — ไม่ต้อง Refresh</div>
-          <span class="feat-tag" style="background:var(--pbi-light);color:var(--pbi-dark)">Streaming Dataset</span>
+      <div class="analytics-grid">
+        <div class="analytics-card">
+          <div class="analytics-icon">📉</div>
+          <div class="analytics-title">Failed Items Trends</div>
+          <div class="analytics-desc">ข้อไหนตกบ่อยที่สุด ควรแก้ที่ต้นเหตุ</div>
         </div>
-        <div class="feat-card" style="background:var(--pbi-light);border-color:#e8d400">
-          <div class="feat-icon">🏆</div>
-          <div class="feat-title">Site Ranking / Leaderboard</div>
-          <div class="feat-desc">จัดอันดับสาขา Top 5 / Bottom 5 พร้อม Drill-down ดูรายละเอียดได้ทันที</div>
-          <span class="feat-tag" style="background:var(--pbi-light);color:var(--pbi-dark)">RLS (Row-Level Security)</span>
+        <div class="analytics-card">
+          <div class="analytics-icon">🏪</div>
+          <div class="analytics-title">Performance by Site</div>
+          <div class="analytics-desc">เปรียบเทียบระหว่างสาขาหรือกะ (เช้า/ดึก)</div>
         </div>
-        <div class="feat-card" style="background:var(--pbi-light);border-color:#e8d400">
-          <div class="feat-icon">📱</div>
-          <div class="feat-title">Mobile Optimized</div>
-          <div class="feat-desc">Power BI Mobile App รองรับ iPad/iPhone ดู Dashboard ได้ทุกที่ทุกเวลา</div>
-          <span class="feat-tag" style="background:var(--pbi-light);color:var(--pbi-dark)">Power BI Mobile</span>
+        <div class="analytics-card">
+          <div class="analytics-icon">⭐</div>
+          <div class="analytics-title">Average Score</div>
+          <div class="analytics-desc">คะแนนเฉลี่ยดีขึ้นหรือแย่ลงจากเดือนก่อน?</div>
         </div>
-        <div class="feat-card" style="background:var(--pbi-light);border-color:#e8d400">
-          <div class="feat-icon">🔒</div>
-          <div class="feat-title">Permission by Region</div>
-          <div class="feat-desc">Manager ภาคเหนือเห็นเฉพาะข้อมูลภาคเหนือ ผู้บริหารเห็นภาพรวมทั้งหมด</div>
-          <span class="feat-tag" style="background:var(--pbi-light);color:var(--pbi-dark)">Row-Level Security</span>
+        <div class="analytics-card">
+          <div class="analytics-icon">⏱️</div>
+          <div class="analytics-title">Time to Resolve</div>
+          <div class="analytics-desc">แต่ละแผนกใช้กี่วันในการปิดงาน?</div>
         </div>
       </div>
+      <div class="tip">💡 หลังใช้งาน 1 เดือน เมนู Analytics จะเป็น "ขุมทรัพย์" ข้อมูลสำหรับตัดสินใจเชิงบริหาร</div>
     </div>
   </div>
 
 </div>
 
-<!-- ════════ PAGE 2: USERS ════════ -->
-<div id="tab-users" class="page">
+<!-- TAB 2: Export -->
+<div id="tab-export" class="page">
 
-  <div class="sec-label">โครงสร้างผู้ใช้งาน 200 คน</div>
+  <div class="section-label">2 วิธีหลักในการ Export</div>
 
-  <div class="role-grid" style="margin-bottom:14px">
-    <div class="role-card" style="background:var(--pa-light);border-color:#c47fc4">
-      <div class="role-emoji">📱</div>
-      <div class="role-count" style="color:var(--pa-blue)">20</div>
-      <div class="role-label">Input Users</div>
-      <div class="role-desc">Inspector ที่ลงตรวจสาขา บันทึกข้อมูล ถ่ายรูป GPS</div>
-      <div class="role-perms">
-        <span class="perm" style="background:var(--pa-light);color:var(--pa-blue)">PowerApps</span>
-        <span class="perm" style="background:var(--green-light);color:var(--green)">Submit</span>
-        <span class="perm" style="background:var(--amber-light);color:#7a5400">Photo+GPS</span>
-      </div>
+  <div class="export-grid">
+    <div class="export-card" style="border-left:3px solid var(--primary)">
+      <div class="export-card-title">📄 PDF / Word</div>
+      <div class="export-card-desc">เน้นความสวยงาม พร้อมเสนอผู้บริหารได้ทันที กราฟและ KPI มาในไฟล์เดียว</div>
     </div>
-    <div class="role-card" style="background:var(--ms-purple-light);border-color:#b57ec4">
-      <div class="role-emoji">👁️</div>
-      <div class="role-count" style="color:var(--ms-purple)">30</div>
-      <div class="role-label">Review Users</div>
-      <div class="role-desc">ผู้จัดการพื้นที่ รับ Alert ดู Dashboard อนุมัติ Action</div>
-      <div class="role-perms">
-        <span class="perm" style="background:var(--ms-purple-light);color:var(--ms-purple)">Teams Alert</span>
-        <span class="perm" style="background:var(--ms-blue-light);color:var(--ms-blue)">Power BI</span>
-        <span class="perm" style="background:var(--green-light);color:var(--green)">Approve</span>
-      </div>
-    </div>
-    <div class="role-card" style="background:var(--pbi-light);border-color:#e8d400">
-      <div class="role-emoji">👑</div>
-      <div class="role-count" style="color:var(--pbi-dark)">150</div>
-      <div class="role-label">View-only Users</div>
-      <div class="role-desc">ผู้บริหาร ทีมงานอื่น ดู Dashboard รายงานภาพรวม</div>
-      <div class="role-perms">
-        <span class="perm" style="background:var(--pbi-light);color:var(--pbi-dark)">Power BI View</span>
-        <span class="perm" style="background:var(--gray-100);color:var(--gray-700)">Read-only</span>
-      </div>
+    <div class="export-card" style="border-left:3px solid var(--purple)">
+      <div class="export-card-title">📊 Power BI / Tableau</div>
+      <div class="export-card-desc">Dashboard Real-time อัปเดตอัตโนมัติ Drill-down ดูรูปหลักฐานได้เลย</div>
     </div>
   </div>
 
   <div class="card">
-    <div class="card-header" onclick="tog(this)">
-      <div class="card-icon" style="background:var(--pa-light)">📱</div>
-      <div>
-        <div class="card-title">Input Users (20 คน) — Inspector</div>
-        <div class="card-sub">ใช้ PowerApps บน iPad/iPhone ลงตรวจสาขา</div>
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-blue">📄</div>
+      <div style="flex:1">
+        <div class="card-title">Export เป็น PDF</div>
+        <div class="card-sub">วิธีที่ง่ายที่สุด เหมาะสำหรับประชุมบริหาร</div>
       </div>
-      <span class="chev">▼</span>
+      <span class="chevron">▼</span>
     </div>
     <div class="card-body">
-      <div class="flow-steps">
-        <div class="flow-step">
-          <div class="flow-num" style="background:var(--pa-blue)">1</div>
-          <div class="flow-body">
-            <div class="flow-title">Login ด้วย Microsoft Account (SSO)</div>
-            <div class="flow-desc">ใช้บัญชี Office 365 เดิม ไม่ต้องสมัครเพิ่ม · ระบบรู้ตำแหน่ง GPS อัตโนมัติ</div>
-          </div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-num" style="background:var(--pa-blue)">2</div>
-          <div class="flow-body">
-            <div class="flow-title">เลือกสาขาและ Template การตรวจ</div>
-            <div class="flow-desc">App แสดง Template ที่กำหนดไว้สำหรับสาขานั้น (Super Mart / Food Safety / Fire Safety)</div>
-          </div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-num" style="background:var(--pa-blue)">3</div>
-          <div class="flow-body">
-            <div class="flow-title">ตอบคำถาม + ถ่ายรูปหลักฐาน</div>
-            <div class="flow-desc">ถ้าตอบ Fail → App บังคับถ่ายรูป (Conditional Logic) · GPS Timestamp บันทึกอัตโนมัติ</div>
-            <span class="flow-tag" style="background:var(--pa-light);color:var(--pa-blue)">PowerApps Camera + GPS Control</span>
-          </div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-num" style="background:var(--pa-blue)">4</div>
-          <div class="flow-body">
-            <div class="flow-title">Submit → ระบบ Trigger อัตโนมัติ</div>
-            <div class="flow-desc">ส่งข้อมูลเข้า Dataverse → Power Automate คำนวณ Score → ส่ง Alert ถึง Reviewer ทันที</div>
-            <span class="flow-tag" style="background:var(--ms-purple-light);color:var(--ms-purple)">Real-time &lt; 30 วินาที</span>
-          </div>
-        </div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">เปิด Web Platform → เมนู <strong>Analytics</strong></div>
       </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">เลือกช่วงเวลา เช่น <strong>Last 30 Days</strong></div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">กดปุ่ม <strong>Export</strong> (มุมขวาบน) → เลือก <strong>PDF</strong></div>
+      </div>
+      <div class="highlight">✅ ระบบรวมกราฟทั้งหมด: คะแนนเฉลี่ย · Failed Items · สถานะ Actions มาให้ในไฟล์เดียว</div>
     </div>
   </div>
 
   <div class="card">
-    <div class="card-header" onclick="tog(this)">
-      <div class="card-icon" style="background:var(--ms-purple-light)">👁️</div>
-      <div>
-        <div class="card-title">Review Users (30 คน) — Manager / Supervisor</div>
-        <div class="card-sub">รับการแจ้งเตือนและอนุมัติ Action ผ่าน Teams</div>
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-purple">📊</div>
+      <div style="flex:1">
+        <div class="card-title">Power BI / Tableau Integration</div>
+        <div class="card-sub">สำหรับองค์กรหลายสาขา — Dashboard Real-time</div>
       </div>
-      <span class="chev">▼</span>
+      <span class="chevron">▼</span>
     </div>
     <div class="card-body">
-      <div class="feat-grid">
-        <div class="feat-card">
-          <div class="feat-icon">🔔</div>
-          <div class="feat-title">รับ Alert แบบ Real-time</div>
-          <div class="feat-desc">แจ้งเตือนผ่าน Microsoft Teams ทันทีที่ Inspector Submit และพบ Issue</div>
-        </div>
-        <div class="feat-card">
-          <div class="feat-icon">✅</div>
-          <div class="feat-title">Approve / Assign Action</div>
-          <div class="feat-desc">กดอนุมัติหรือมอบหมายงานแก้ไขได้เลยจากใน Teams Message โดยไม่ต้องเปิด App</div>
-        </div>
-        <div class="feat-card">
-          <div class="feat-icon">📊</div>
-          <div class="feat-title">ดู Dashboard เฉพาะ Region</div>
-          <div class="feat-desc">Power BI RLS กำหนดให้เห็นเฉพาะสาขาในพื้นที่รับผิดชอบของตัวเอง</div>
-        </div>
-        <div class="feat-card">
-          <div class="feat-icon">📋</div>
-          <div class="feat-title">ดูรูปภาพหลักฐาน</div>
-          <div class="feat-desc">คลิก Drill-down จาก Dashboard → เห็นรูปภาพที่ Inspector ถ่ายพร้อม GPS Location</div>
-        </div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">ใช้ <strong>Connector</strong> ของ SafetyCulture เชื่อมกับ Power BI / Tableau</div>
       </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">ข้อมูลอัปเดตอัตโนมัติทุกครั้งที่มีการส่งรายงาน</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">คลิก <strong>Drill-down</strong> ดูรูปภาพหลักฐานจากหน้าจอ Dashboard ได้เลย</div>
+      </div>
+      <div class="tip">💡 ไม่ต้องเสียเวลา Export ไฟล์ทุกเดือน ข้อมูลพร้อมแสดงบนจอในห้องประชุมตลอดเวลา</div>
     </div>
   </div>
 
 </div>
 
-<!-- ════════ PAGE 3: DATA FLOW ════════ -->
-<div id="tab-flow" class="page">
+<!-- TAB 3: Present -->
+<div id="tab-present" class="page">
 
-  <div class="sec-label">Data Flow — ตั้งแต่ Inspector กดถึง Dashboard</div>
+  <div class="section-label">3 หัวข้อสำคัญที่ต้องเน้นในที่ประชุม</div>
 
-  <div class="card" style="overflow:visible">
-    <div class="card-header" onclick="tog(this)">
-      <div class="card-icon" style="background:var(--ms-blue-light)">🔄</div>
-      <div>
-        <div class="card-title">Real-time Data Pipeline</div>
-        <div class="card-sub">ข้อมูลถึง Dashboard ภายใน &lt; 60 วินาที</div>
-      </div>
-      <span class="chev">▼</span>
+  <div class="kpi-bar">
+    <div class="kpi-item">
+      <div class="kpi-val" style="color:var(--red)">Top 3</div>
+      <div class="kpi-lbl">Failed Items</div>
     </div>
-    <div class="card-body">
-      <div class="flow-steps">
-        <div class="flow-step">
-          <div class="flow-num" style="background:var(--pa-blue)">1</div>
-          <div class="flow-body">
-            <div class="flow-title">Inspector Submit Inspection (PowerApps)</div>
-            <div class="flow-desc">ข้อมูล Form + รูปภาพ + GPS + Timestamp → บันทึกลง <strong>Microsoft Dataverse</strong></div>
-            <span class="flow-tag" style="background:var(--pa-light);color:var(--pa-blue)">Dataverse (Real-time DB)</span>
-          </div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-num" style="background:var(--ms-purple)">2</div>
-          <div class="flow-body">
-            <div class="flow-title">Power Automate Trigger (ทันที)</div>
-            <div class="flow-desc"><strong>Trigger A:</strong> คำนวณ Score เบื้องต้น → ส่ง Alert Teams<br><strong>Trigger B:</strong> Push ข้อมูลเข้า Azure Event Hub สำหรับ Databricks</div>
-            <span class="flow-tag" style="background:var(--ms-purple-light);color:var(--ms-purple)">Power Automate + Logic Apps</span>
-          </div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-num" style="background:var(--az-blue)">3</div>
-          <div class="flow-body">
-            <div class="flow-title">Azure Databricks Processing</div>
-            <div class="flow-desc">Spark Streaming รับข้อมูล → คำนวณ Weighted Score → ตรวจจับ Anomaly → เขียนลง <strong>Delta Lake</strong></div>
-            <span class="flow-tag" style="background:var(--az-light);color:var(--az-dark)">Azure Event Hub → Databricks → Delta Lake</span>
-          </div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-num" style="background:var(--pbi-dark)">4</div>
-          <div class="flow-body">
-            <div class="flow-title">Power BI Streaming Dataset Update</div>
-            <div class="flow-desc">Databricks Push API → Power BI Streaming Dataset อัปเดต → Dashboard Refresh อัตโนมัติ</div>
-            <span class="flow-tag" style="background:var(--pbi-light);color:var(--pbi-dark)">Push API / DirectQuery</span>
-          </div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-num" style="background:var(--green)">5</div>
-          <div class="flow-body">
-            <div class="flow-title">Review Users เห็นข้อมูลแบบ Real-time</div>
-            <div class="flow-desc">Dashboard อัปเดต · Teams แจ้งเตือน · Inspector เห็น Score ของตัวเองใน PowerApps</div>
-            <span class="flow-tag" style="background:var(--green-light);color:var(--green)">End-to-end &lt; 60 วินาที</span>
-          </div>
-        </div>
-      </div>
-      <div class="hbox hbox-blue" style="margin-top:4px">
-        💡 <strong>เทคนิคสำคัญ:</strong> ใช้ Dataverse เป็น Real-time DB สำหรับ PowerApps + Power Automate และใช้ Delta Lake ใน Databricks สำหรับ Historical Analysis และ Trend ระยะยาว — สองชั้นนี้ทำงานคู่กัน
-      </div>
+    <div class="kpi-item">
+      <div class="kpi-val" style="color:var(--green)">%</div>
+      <div class="kpi-lbl">Closure Rate</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-val" style="color:var(--amber)">🏪</div>
+      <div class="kpi-lbl">Site Compare</div>
     </div>
   </div>
 
-  <div class="card">
-    <div class="card-header" onclick="tog(this)">
-      <div class="card-icon" style="background:var(--az-light)">🗄️</div>
-      <div>
-        <div class="card-title">Database Architecture</div>
-        <div class="card-sub">ออกแบบ Schema สำหรับ Inspection System</div>
+  <div class="section-label">โครงสร้าง Executive Summary Slides</div>
+
+  <div class="slide-item">
+    <div class="slide-num-badge">1</div>
+    <div>
+      <div class="slide-title">ภาพรวมการดำเนินงาน (Operational Overview)</div>
+      <div class="slide-desc">จำนวนการตรวจสอบทั้งหมด · คะแนนความปลอดภัยเฉลี่ย (%) · Action Closure Rate (%)</div>
+    </div>
+  </div>
+
+  <div class="slide-item">
+    <div class="slide-num-badge">2</div>
+    <div>
+      <div class="slide-title">ประเด็นสำคัญที่พบ (Key Findings)</div>
+      <div class="slide-desc">Top 3 ปัญหาที่พบบ่อย + High-Risk Alert ที่ต้องรีบจัดการ</div>
+    </div>
+  </div>
+
+  <div class="slide-item">
+    <div class="slide-num-badge">3</div>
+    <div>
+      <div class="slide-title">การวิเคราะห์แนวโน้ม (Data Insights)</div>
+      <div class="slide-desc">สาขาคะแนนสูงสุด · ช่วงเวลาที่มีปัญหามาก · ประโยชน์จากระบบดิจิทัล</div>
+    </div>
+  </div>
+
+  <div class="slide-item">
+    <div class="slide-num-badge">4</div>
+    <div>
+      <div class="slide-title">แผนการดำเนินงานเดือนถัดไป (Next Steps)</div>
+      <div class="slide-desc">หัวข้อที่จะเน้น · จัดอบรมโซนปัญหา · ขยายการใช้งานแผนกใหม่</div>
+    </div>
+  </div>
+
+  <div class="tip" style="margin-top:12px">
+    💡 เพิ่มรูปภาพ <strong>Before & After</strong> จากเมนู Actions 1–2 เคส จะช่วยให้ผู้บริหารประทับใจในความรวดเร็วของทีมงาน
+  </div>
+
+</div>
+
+<!-- TAB 4: Script -->
+<div id="tab-script" class="page">
+
+  <div class="section-label">สคริปต์คำพูด 4 ช่วงหลัก</div>
+
+  <div class="script-block">
+    <div class="script-label">ช่วงที่ 1 — เกริ่นนำ (The Context)</div>
+    "สวัสดีครับทุกท่าน วันนี้ผมขอสรุปภาพรวมการตรวจสอบคุณภาพและความปลอดภัยของคลังสินค้าประจำเดือน <strong>[ระบุเดือน]</strong> โดยในเดือนนี้เราได้เปลี่ยนมาใช้ระบบดิจิทัล SafetyCulture (iAuditor) อย่างเต็มตัว เพื่อให้เราเห็นสถานะหน้างานแบบ Real-time มากขึ้นครับ"
+  </div>
+
+  <div class="script-block">
+    <div class="script-label">ช่วงที่ 2 — ตัวเลขสำคัญ (Key Metrics)</div>
+    "ในเดือนที่ผ่านมา เราทำการตรวจสอบไปทั้งสิ้น <strong>[X] ครั้ง</strong> คะแนนความปลอดภัยเฉลี่ยอยู่ที่ <strong>[X]%</strong> และมี Action Closure Rate สูงถึง <strong>[X]%</strong> หมายความว่าเมื่อเราตรวจพบปัญหา ทีมงานสามารถปิดงานได้ทันทีโดยไม่ต้องรอรายงานกระดาษเหมือนเมื่อก่อนครับ"
+  </div>
+
+  <div class="script-block">
+    <div class="script-label">ช่วงที่ 3 — ปัญหาและแนวโน้ม (Insights)</div>
+    "จากข้อมูล Analytics พบว่า Top 3 Issue ที่เราพบซ้ำซากคือ <strong>[ระบุปัญหา]</strong> ซึ่งมักจะเกิดขึ้นในช่วง <strong>[ระบุช่วงเวลา]</strong> ข้อมูลนี้ช่วยให้เราไม่ต้องสุ่มตรวจไปเรื่อยๆ แต่สามารถพุ่งเป้าไปแก้ปัญหาที่ต้นเหตุ (Root Cause) ได้ตรงจุดครับ"
+  </div>
+
+  <div class="script-block">
+    <div class="script-label">ช่วงที่ 4 — สรุปและแผนงาน (Next Steps)</div>
+    "สรุปภาพรวมเดือนแรก ระบบ iAuditor ช่วยให้เราลดเวลาทำเอกสารลงได้ <strong>[X] ชั่วโมง</strong> ในเดือนหน้า ผมตั้งเป้าจะยกระดับคะแนนในโซน <strong>[ระบุโซน]</strong> ให้เพิ่มขึ้นอีก <strong>[X]%</strong> โดยจะนำข้อมูลภาพถ่ายจากแอปมาใช้เป็นสื่อการสอนพนักงานหน้างานครับ"
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-amber">💡</div>
+      <div style="flex:1">
+        <div class="card-title">เคล็ดลับสำหรับผู้นำเสนอ</div>
+        <div class="card-sub">เทคนิคเพิ่มความน่าเชื่อถือในที่ประชุม</div>
       </div>
-      <span class="chev">▼</span>
+      <span class="chevron">▼</span>
     </div>
     <div class="card-body">
-      <div class="feat-grid">
-        <div class="feat-card" style="background:var(--pa-light)">
-          <div class="feat-icon">📱</div>
-          <div class="feat-title">Dataverse Tables (Hot Data)</div>
-          <div class="feat-desc">
-            • <strong>Inspections</strong> — Header ของการตรวจแต่ละครั้ง<br>
-            • <strong>InspectionItems</strong> — คำตอบแต่ละข้อ + Score<br>
-            • <strong>Photos</strong> — Blob reference + GPS<br>
-            • <strong>Actions</strong> — งานที่ต้องแก้ไข<br>
-            • <strong>Sites</strong> — ข้อมูล 160+ สาขา
-          </div>
-        </div>
-        <div class="feat-card" style="background:var(--az-light)">
-          <div class="feat-icon">⚙️</div>
-          <div class="feat-title">Delta Lake Layers (Cold/Warm Data)</div>
-          <div class="feat-desc">
-            • <strong>Bronze</strong> — Raw data จาก Dataverse<br>
-            • <strong>Silver</strong> — Cleaned, Scored, Deduplicated<br>
-            • <strong>Gold</strong> — KPI Aggregates สำหรับ Power BI<br>
-            • <strong>ML Features</strong> — สำหรับ Anomaly Detection
-          </div>
-        </div>
+      <div class="step">
+        <div class="step-num">✦</div>
+        <div class="step-text">เมื่อพูดถึงปัญหา → รีบพูดถึง <strong>"ทางออก"</strong> หรือ <strong>"สิ่งที่แก้ไขไปแล้ว"</strong> ทันที ไม่ให้ดูเหมือนมาบ่น</div>
+      </div>
+      <div class="step">
+        <div class="step-num">✦</div>
+        <div class="step-text">โชว์รูป <strong>Before & After</strong> พร้อมพูดว่า "ทีมซ่อมบำรุงใช้เวลาเพียง [X] ชั่วโมงในการแก้ไข"</div>
+      </div>
+      <div class="step">
+        <div class="step-num">✦</div>
+        <div class="step-text">ถ้าไม่มีตัวเลขในมือ → บอกว่า <strong>"ขออนุญาตดึงจาก Dashboard ส่งให้หลังประชุม"</strong> โชว์ว่าระบบตรวจสอบได้จริง</div>
       </div>
     </div>
   </div>
 
 </div>
 
-<!-- ════════ PAGE 4: NOTIFICATION ════════ -->
-<div id="tab-notif" class="page">
+<!-- TAB 5: Q&A -->
+<div id="tab-qa" class="page">
 
-  <div class="sec-label">Notification System — Real-time Alert</div>
-
-  <div class="card">
-    <div class="card-header" onclick="tog(this)">
-      <div class="card-icon" style="background:var(--ms-purple-light)">🔔</div>
-      <div>
-        <div class="card-title">Alert Chain — ลำดับการแจ้งเตือน</div>
-        <div class="card-sub">ตั้งแต่ Inspector Submit ถึง ผู้บริหารรับรู้</div>
-      </div>
-      <span class="chev">▼</span>
-    </div>
-    <div class="card-body">
-      <div class="notif-chain">
-        <div class="notif-node">
-          <div class="notif-icon">📱</div>
-          <div class="notif-label">Inspector</div>
-          <div class="notif-sub">Submit Form</div>
-        </div>
-        <div class="notif-arrow">→</div>
-        <div class="notif-node" style="border-color:var(--ms-purple);background:var(--ms-purple-light)">
-          <div class="notif-icon">⚡</div>
-          <div class="notif-label" style="color:var(--ms-purple)">Power Automate</div>
-          <div class="notif-sub">Trigger &lt; 5 วิ</div>
-        </div>
-        <div class="notif-arrow">→</div>
-        <div class="notif-node" style="border-color:var(--ms-purple);background:var(--ms-purple-light)">
-          <div class="notif-icon">💬</div>
-          <div class="notif-label" style="color:var(--ms-purple)">Teams Message</div>
-          <div class="notif-sub">Area Manager</div>
-        </div>
-        <div class="notif-arrow">→</div>
-        <div class="notif-node" style="border-color:var(--red);background:var(--red-light)">
-          <div class="notif-icon">🚨</div>
-          <div class="notif-label" style="color:var(--red)">Escalate</div>
-          <div class="notif-sub">ถ้าไม่ตอบ 30 นาที</div>
-        </div>
-        <div class="notif-arrow">→</div>
-        <div class="notif-node" style="border-color:var(--pbi-dark);background:var(--pbi-light)">
-          <div class="notif-icon">📊</div>
-          <div class="notif-label" style="color:var(--pbi-dark)">Power BI Alert</div>
-          <div class="notif-sub">ผู้บริหาร</div>
-        </div>
-      </div>
-
-      <div class="divider"></div>
-
-      <div class="flow-steps">
-        <div class="flow-step">
-          <div class="flow-num" style="background:var(--green)">✓</div>
-          <div class="flow-body">
-            <div class="flow-title">Score ≥ 75% (ผ่าน) — แจ้งเบาๆ</div>
-            <div class="flow-desc">ส่ง Summary ให้ Area Manager ใน Teams Channel · ไม่ Interrupt</div>
-          </div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-num" style="background:var(--amber)">!</div>
-          <div class="flow-body">
-            <div class="flow-title">Score 60–74% (ต้องปรับปรุง) — Alert ชัดเจน</div>
-            <div class="flow-desc">แจ้ง Area Manager + S&LP ทาง Teams · ต้องตอบรับภายใน 2 ชั่วโมง · สร้าง Action ใน Planner</div>
-          </div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-num" style="background:var(--red)">🚨</div>
-          <div class="flow-body">
-            <div class="flow-title">Score &lt; 60% / Critical Issue — Urgent Alert</div>
-            <div class="flow-desc">แจ้ง Area Manager + AGM + SFC ทาง Teams Urgent · Push Notification มือถือ · Email · Power BI Alert · ต้องตอบรับ 30 นาที</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div class="section-label">4 คำถามยอดฮิตจากผู้บริหาร พร้อมแนวทางตอบ</div>
 
   <div class="card">
-    <div class="card-header" onclick="tog(this)">
-      <div class="card-icon" style="background:var(--ms-purple-light)">💬</div>
-      <div>
-        <div class="card-title">Teams Alert Message — รูปแบบที่รับ</div>
-        <div class="card-sub">ตัวอย่าง Adaptive Card ที่ Review Users จะเห็น</div>
+    <div class="qa-item" style="padding:14px 16px">
+      <div class="qa-q">
+        <span class="qa-badge">Q1</span>
+        ระบบนี้ช่วยลดค่าใช้จ่ายหรือเพิ่มกำไรได้อย่างไร?
       </div>
-      <span class="chev">▼</span>
+      <div class="qa-a">ระบบ iAuditor ช่วยลด <strong>"ต้นทุนแฝง"</strong> เช่น ลดเวลาทำรายงานกระดาษ [X] ชม./เดือน ทำให้หัวหน้างานมีเวลาคุมหน้างานมากขึ้น และการตรวจพบความเสี่ยงล่วงหน้า ช่วยลดโอกาสเกิดอุบัติเหตุ ซึ่งมูลค่าความเสียหายสูงกว่าค่าระบบหลายเท่าครับ</div>
+    </div>
+
+    <div class="divider" style="margin:0 16px"></div>
+
+    <div class="qa-item" style="padding:14px 16px">
+      <div class="qa-q">
+        <span class="qa-badge">Q2</span>
+        ข้อมูลเชื่อถือได้แค่ไหน? พนักงานแค่กด "ผ่าน" ส่งๆ หรือเปล่า?
+      </div>
+      <div class="qa-a">มีการตั้ง <strong>Smart Logic</strong> ครับ — หากตอบ "ผ่าน" ในหัวข้อสำคัญ ระบบจะสุ่มบังคับให้ถ่ายรูปยืนยัน พร้อมบันทึก <strong>Timestamp + GPS</strong> จริงขณะตรวจ ตรวจสอบย้อนกลับได้ว่ามีการตรวจหน้างานจริงในช่วงเวลานั้นครับ</div>
+    </div>
+
+    <div class="divider" style="margin:0 16px"></div>
+
+    <div class="qa-item" style="padding:14px 16px">
+      <div class="qa-q">
+        <span class="qa-badge">Q3</span>
+        ทำไม Failed Items ถึงดูเยอะจัง เดือนก่อนไม่เห็นเยอะขนาดนี้?
+      </div>
+      <div class="qa-a">เป็นเพราะระบบใหม่ทำให้เรา <strong>"มองเห็นปัญหาได้ละเอียดขึ้น"</strong> ครับ รายงานกระดาษเดิมสรุปภาพรวมกว้างๆ แต่ iAuditor บังคับเช็กทีละจุดพร้อมรูปถ่าย ตัวเลขที่เพิ่มขึ้นจึงไม่ใช่ว่าเราแย่ลง แต่คือการเจอ "ความจริง" เพื่อนำไปแก้ไขให้ตรงจุดครับ</div>
+    </div>
+
+    <div class="divider" style="margin:0 16px"></div>
+
+    <div class="qa-item" style="padding:14px 16px">
+      <div class="qa-q">
+        <span class="qa-badge">Q4</span>
+        พนักงานหน้างานบ่นไหมว่าใช้งานยากหรือเสียเวลาเพิ่มขึ้น?
+      </div>
+      <div class="qa-a">ช่วงแรกมีการปรับตัวบ้างครับ แต่หลัง 1–2 สัปดาห์ พนักงานส่วนใหญ่ชอบมากกว่าเดิม เพราะไม่ต้องพกสมุดจด ไม่ต้องพิมพ์รายงานในคอมตอนเลิกงาน ถ่ายรูปเสร็จกดส่งได้ทันทีจากมือถือ ลดภาระงานซ้ำซ้อนให้เขาครับ</div>
+    </div>
+  </div>
+
+  <div class="tip" style="margin-top:4px">
+    💡 <strong>ทริคเด็ด:</strong> ถ้าผู้บริหารถามแล้วไม่มีตัวเลขในมือ → ตอบว่า <em>"ขออนุญาตดึงข้อมูลจาก Dashboard Analytics ส่งให้หลังจบประชุมนะครับ"</em> — แสดงให้เห็นว่าระบบตรวจสอบได้ทุกอย่างจริงๆ
+  </div>
+
+</div>
+
+<!-- TAB 6: Actions Dashboard -->
+<div id="tab-actions" class="page">
+
+  <div class="section-label">Actions Overview Dashboard — ภาพรวม</div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-blue">📊</div>
+      <div style="flex:1">
+        <div class="card-title">Actions Overview Dashboard คืออะไร?</div>
+        <div class="card-sub">Analytics → Actions Overview Dashboard</div>
+      </div>
+      <span class="chevron open">▼</span>
+    </div>
+    <div class="card-body open">
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-val" style="color:var(--primary)">Open</div>
+          <div class="stat-lbl">รายการที่ยังเปิดอยู่</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="color:var(--red)">Overdue</div>
+          <div class="stat-lbl">รายการเกินกำหนด</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="color:var(--green)">Done</div>
+          <div class="stat-lbl">รายการที่ปิดแล้ว</div>
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:10px">
+        Dashboard นี้ช่วยให้เห็นทันทีว่า <strong>ใครหรือแผนกไหนมีงานค้างมากที่สุด</strong> และ <strong>ปัญหาไหนที่เกิดซ้ำๆ</strong> เพื่อเข้าไปแก้ได้ตรงจุด
+      </div>
+      <div class="info-box">
+        📍 <strong>เส้นทาง:</strong> Analytics → Actions Overview Dashboard<br>
+        🔒 ทุกคนเห็นข้อมูลตามสิทธิ์ที่กำหนดไว้ (Site / Group)
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">7 Charts ที่มีพร้อมใช้งาน</div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-blue">🥧</div>
+      <div style="flex:1">
+        <div class="card-title">1. Actions by Status (Pie Chart)</div>
+        <div class="card-sub">เห็นทันทีว่ามีกี่ To do / In progress / Complete</div>
+      </div>
+      <span class="chevron">▼</span>
     </div>
     <div class="card-body">
-      <!-- Mock Teams Message -->
-      <div style="background:#F5F5F5;border-radius:10px;padding:12px;font-family:inherit">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-          <div style="width:32px;height:32px;background:var(--ms-blue);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700">AI</div>
-          <div>
-            <div style="font-size:12px;font-weight:700">Audit Bot</div>
-            <div style="font-size:10px;color:var(--gray-500)">วันนี้ 14:32</div>
-          </div>
+      <div class="pie-row"><div class="pie-dot" style="background:var(--primary)"></div><div class="pie-label">To do</div><div class="pie-count" style="color:var(--primary)">45</div><span class="pie-pct">38%</span></div>
+      <div class="pie-row"><div class="pie-dot" style="background:var(--amber)"></div><div class="pie-label">In progress</div><div class="pie-count" style="color:var(--amber)">31</div><span class="pie-pct">26%</span></div>
+      <div class="pie-row"><div class="pie-dot" style="background:var(--green)"></div><div class="pie-label">Complete</div><div class="pie-count" style="color:var(--green)">43</div><span class="pie-pct">36%</span></div>
+      <div class="tip">💡 ถ้า "To do" สูงมาก → ต้องเช็คว่า Action ถูก Assign ให้ถูกคนหรือเปล่า</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-amber">📊</div>
+      <div style="flex:1">
+        <div class="card-title">2. Actions by Priority over Store (Bar Chart)</div>
+        <div class="card-sub">แยก Low / Medium / High ตามพื้นที่/สาขา</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="chart-wrap">
+        <div class="chart-bar" style="height:70%;background:var(--red);border-radius:4px 4px 0 0;position:relative">
+          <div class="chart-bar-val" style="color:var(--red)">14</div>
+          <div class="chart-bar-label">สาขา A</div>
         </div>
-        <div style="background:#fff;border-radius:8px;border-left:4px solid var(--red);padding:12px">
-          <div style="font-size:12px;font-weight:700;color:var(--red);margin-bottom:6px">🚨 Critical Issue — ต้องดำเนินการด่วน</div>
-          <div style="font-size:12px;margin-bottom:8px">
-            <strong>สาขา:</strong> นราธิวาส (Branch 147)<br>
-            <strong>Inspector:</strong> วรพล ใจดี<br>
-            <strong>คะแนน:</strong> <span style="color:var(--red);font-weight:700">54.7%</span> (ลด 11.2% จากเดือนก่อน)<br>
-            <strong>Critical Issues:</strong> ทางหนีไฟถูกปิดกั้น, ถังดับเพลิงหมดอายุ
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button style="background:var(--red);color:#fff;border:none;border-radius:6px;padding:6px 12px;font-size:11px;font-weight:700;cursor:pointer">✅ รับทราบ</button>
-            <button style="background:var(--ms-blue);color:#fff;border:none;border-radius:6px;padding:6px 12px;font-size:11px;font-weight:700;cursor:pointer">📋 สร้าง Action Plan</button>
-            <button style="background:var(--gray-100);color:var(--gray-700);border:1px solid var(--gray-200);border-radius:6px;padding:6px 12px;font-size:11px;font-weight:600;cursor:pointer">📷 ดูรูปภาพ</button>
-          </div>
+        <div class="chart-bar" style="height:45%;background:var(--amber);border-radius:4px 4px 0 0;position:relative">
+          <div class="chart-bar-val" style="color:var(--amber)">9</div>
+          <div class="chart-bar-label">สาขา B</div>
+        </div>
+        <div class="chart-bar" style="height:90%;background:var(--red);border-radius:4px 4px 0 0;position:relative">
+          <div class="chart-bar-val" style="color:var(--red)">18</div>
+          <div class="chart-bar-label">สาขา C</div>
+        </div>
+        <div class="chart-bar" style="height:30%;background:var(--green);border-radius:4px 4px 0 0;position:relative">
+          <div class="chart-bar-val" style="color:var(--green)">6</div>
+          <div class="chart-bar-label">สาขา D</div>
+        </div>
+        <div class="chart-bar" style="height:55%;background:var(--amber);border-radius:4px 4px 0 0;position:relative">
+          <div class="chart-bar-val" style="color:var(--amber)">11</div>
+          <div class="chart-bar-label">สาขา E</div>
         </div>
       </div>
-      <div class="hbox hbox-blue" style="margin-top:10px">
-        💡 ใช้ <strong>Teams Adaptive Cards</strong> + <strong>Power Automate</strong> สร้าง Interactive Message — กดปุ่มใน Teams ได้เลย ไม่ต้องเปิด App แยก
+      <div style="margin-top:24px;font-size:12px;color:var(--text-muted)">ตัวอย่างข้อมูล — กรองได้จาก Filter Bar ด้านบน</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-green">📋</div>
+      <div style="flex:1">
+        <div class="card-title">3. Actions Table — รายการทั้งหมด</div>
+        <div class="card-sub">Priority · Status · Assignee · Due Date</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <table class="table-simple">
+        <tr><th>Action</th><th>Priority</th><th>Status</th><th>Due</th></tr>
+        <tr><td>ทางหนีไฟถูกปิดกั้น</td><td style="color:var(--red);font-weight:700">High</td><td style="color:var(--amber)">In progress</td><td>02/04/26</td></tr>
+        <tr><td>ถังดับเพลิงหมดอายุ</td><td style="color:var(--red);font-weight:700">High</td><td style="color:var(--red)">Overdue</td><td>28/03/26</td></tr>
+        <tr><td>ป้ายราคาไม่ครบ</td><td style="color:var(--amber);font-weight:700">Medium</td><td style="color:var(--primary)">To do</td><td>07/04/26</td></tr>
+        <tr><td>พื้นเปียกไม่มีป้าย</td><td style="color:var(--gray);font-weight:700">Low</td><td style="color:var(--green)">Complete</td><td>01/04/26</td></tr>
+      </table>
+      <div class="tip">💡 คลิกที่แถวใดก็ได้เพื่อเปิด Action Detail และดูรูปภาพหลักฐาน</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-purple">🔁</div>
+      <div style="flex:1">
+        <div class="card-title">4. Actions by Template over Status</div>
+        <div class="card-sub">Trend Identification — Template ไหนมีปัญหาซ้ำ?</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;line-height:1.6">
+        Chart นี้บอกว่า <strong>Template ไหน</strong> สร้าง Open Actions มากที่สุด — ช่วยระบุ <strong>Recurring Issues</strong> เพื่อวางแผนแก้ไขเชิงป้องกันระยะยาว
+      </div>
+      <div class="hu-card" style="border-left:3px solid var(--red)">
+        <div class="hu-title">🔴 Super Mart Inspection Template</div>
+        <div class="hu-desc">Open Actions: 28 รายการ — ปัญหาซ้ำ: ทางเดินมีสิ่งกีดขวาง, ถังดับเพลิง</div>
+      </div>
+      <div class="hu-card" style="border-left:3px solid var(--amber)">
+        <div class="hu-title">🟡 Food Safety Audit Template</div>
+        <div class="hu-desc">Open Actions: 15 รายการ — ปัญหาซ้ำ: อุณหภูมิห้องเย็น, สินค้าหมดอายุ</div>
+      </div>
+      <div class="hu-card" style="border-left:3px solid var(--green)">
+        <div class="hu-title">🟢 Fire Safety Check Template</div>
+        <div class="hu-desc">Open Actions: 6 รายการ — ปัญหาลดลงจากเดือนก่อน 40%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">การใช้ Filter Bar</div>
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-blue">🔍</div>
+      <div style="flex:1">
+        <div class="card-title">Filter ข้อมูลใน Dashboard</div>
+        <div class="card-sub">Last 30 days · Store · Group · Template · Assignee</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">เลือก <strong>Last 30 days / Last 7 days / Custom range</strong> จาก Date Filter</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">กรองตาม <strong>Store</strong> — เลือกสาขาหรือกลุ่มสาขาที่ต้องการ</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">กรองตาม <strong>Status: Overdue</strong> — เพื่อเห็นเฉพาะงานที่เกินกำหนดและต้องรีบแก้</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-text">กด <strong>Edit</strong> แล้วเลือก <strong>Add chart</strong> เพื่อเพิ่ม Chart ใหม่ตามที่ต้องการ</div>
+      </div>
+      <div class="tip">💡 เมื่อมีข้อมูลสะสมมากพอ ให้ลอง Filter "Overdue" + "High Priority" รวมกัน — จะเห็นทันทีว่าต้องไปแก้ที่ไหนก่อน</div>
+    </div>
+  </div>
+
+  <div class="section-label">Task Chat — สื่อสารภายใน Action</div>
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-green">💬</div>
+      <div style="flex:1">
+        <div class="card-title">Task-specific Chat</div>
+        <div class="card-sub">คุยรายละเอียดเฉพาะงานนั้น ลด Line / Email ปนกัน</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;line-height:1.6">
+        ทุก Action มี <strong>ช่องแชทของตัวเอง</strong> — คุยรายละเอียดการแก้ไข แนบรูป Before/After ได้เลย โดยบทสนทนาจะผูกอยู่กับ Action นั้นตลอด
+      </div>
+      <div class="hu-card">
+        <div class="hu-title">ประโยชน์หลัก</div>
+        <div class="hu-desc">
+          • ไม่มีข้อมูลหลุดหาย — ทุก Message อยู่ในบริบทของ Action นั้น<br>
+          • ค้นหาย้อนหลังได้ว่าใครพูดอะไรและเมื่อไหร่<br>
+          • ไม่ต้องส่ง Line กลุ่มแล้วมาหาว่าพูดถึง Action ไหน
+        </div>
       </div>
     </div>
   </div>
 
 </div>
 
-<!-- ════════ PAGE 5: COMPARE ════════ -->
-<div id="tab-compare" class="page">
+<!-- TAB 7: Heads Up -->
+<div id="tab-headsup" class="page">
 
-  <div class="sec-label">เปรียบเทียบ Feature-by-Feature</div>
+  <div class="section-label">Heads Up คืออะไร?</div>
 
-  <div style="overflow-x:auto;margin-bottom:14px">
-    <table class="cmp-table">
-      <tr>
-        <th class="th-feat" style="width:38%">Feature</th>
-        <th class="th-ia" style="width:31%">🟢 iAuditor (SafetyCulture)</th>
-        <th class="th-ms" style="width:31%">🔵 Microsoft 365 Stack</th>
-      </tr>
-      <tr><td class="td-feature">📱 Mobile Inspection App</td><td class="cell-yes">✅ Native App</td><td class="cell-yes">✅ PowerApps Canvas</td></tr>
-      <tr class="row-alt"><td class="td-feature">📷 ถ่ายรูปหลักฐาน</td><td class="cell-yes">✅ Built-in</td><td class="cell-yes">✅ Camera Control</td></tr>
-      <tr><td class="td-feature">📍 GPS Auto-tag</td><td class="cell-yes">✅ Built-in</td><td class="cell-yes">✅ Location Control</td></tr>
-      <tr class="row-alt"><td class="td-feature">📴 Offline Mode</td><td class="cell-yes">✅ Full Offline</td><td class="cell-par">⚠️ Limited Offline</td></tr>
-      <tr><td class="td-feature">⭐ Weighted Scoring</td><td class="cell-yes">✅ Built-in</td><td class="cell-yes">✅ Formula in Dataverse</td></tr>
-      <tr class="row-alt"><td class="td-feature">⚡ Smart Logic (Conditional)</td><td class="cell-yes">✅ Built-in</td><td class="cell-yes">✅ PowerApps If/Switch</td></tr>
-      <tr><td class="td-feature">🔔 Real-time Notification</td><td class="cell-yes">✅ Built-in</td><td class="cell-yes">✅ Teams + Power Automate</td></tr>
-      <tr class="row-alt"><td class="td-feature">📊 Analytics Dashboard</td><td class="cell-yes">✅ Built-in</td><td class="cell-yes">✅ Power BI (ดีกว่า)</td></tr>
-      <tr><td class="td-feature">🏆 Site Ranking/Leaderboard</td><td class="cell-yes">✅ Built-in</td><td class="cell-yes">✅ Power BI Visual</td></tr>
-      <tr class="row-alt"><td class="td-feature">🔒 Permission by Region</td><td class="cell-yes">✅ Groups</td><td class="cell-yes">✅ RLS Power BI</td></tr>
-      <tr><td class="td-feature">🧠 Anomaly Detection</td><td class="cell-no">❌ ไม่มี</td><td class="cell-yes">✅ Databricks MLflow</td></tr>
-      <tr class="row-alt"><td class="td-feature">🔗 ERP/SAP Integration</td><td class="cell-par">⚠️ API Only</td><td class="cell-yes">✅ Native Azure</td></tr>
-      <tr><td class="td-feature">📈 Historical Trend 12M+</td><td class="cell-par">⚠️ 12M Standard</td><td class="cell-yes">✅ Delta Lake ไม่จำกัด</td></tr>
-      <tr class="row-alt"><td class="td-feature">🤖 AI/ML Custom Model</td><td class="cell-no">❌ ไม่มี</td><td class="cell-yes">✅ Databricks + Azure AI</td></tr>
-      <tr><td class="td-feature">💰 ค่าใช้จ่ายรายปี (200 Users)</td><td class="cell-no">❌ ~$120K+/ปี</td><td class="cell-yes">✅ ต้นทุนต่ำกว่ามาก</td></tr>
-    </table>
-  </div>
-
-  <div class="hbox hbox-green">
-    🏆 <strong>สรุป:</strong> Microsoft 365 Stack ทำได้ทุกอย่างที่ iAuditor ทำได้ และยังมี Anomaly Detection, ERP Integration, Custom ML ที่ iAuditor ไม่มี — ด้วยต้นทุนที่ต่ำกว่าสำหรับองค์กรที่มี Microsoft License อยู่แล้ว
-  </div>
-
-  <div class="sec-label">จุดที่ต้องระวัง</div>
-  <div class="hbox hbox-amber">
-    ⚠️ <strong>Offline Mode:</strong> PowerApps Offline มีข้อจำกัด — ถ้า Inspector ตรวจในพื้นที่ไม่มีสัญญาณ ต้องออกแบบ Local Storage Strategy เพิ่มเติม หรือพิจารณา PowerApps + Custom Connector
-  </div>
-  <div class="hbox hbox-amber">
-    ⚠️ <strong>Development Time:</strong> iAuditor พร้อมใช้ทันที แต่ Microsoft Stack ต้องใช้เวลาพัฒนา 3–6 เดือน ต้องมีทีม Developer ที่มีความสามารถ
-  </div>
-</div>
-
-<!-- ════════ PAGE 6: ROADMAP ════════ -->
-<div id="tab-roadmap" class="page">
-
-  <div class="sec-label">Roadmap การพัฒนา — แนะนำ 4 Phase</div>
-
-  <div class="timeline">
-
-    <div class="tl-item">
-      <div class="tl-dot" style="color:var(--ms-blue);background:var(--ms-blue)"></div>
-      <div class="tl-phase" style="color:var(--ms-blue)">Phase 1</div>
-      <div class="tl-title">Foundation — PowerApps + Dataverse + Teams Alert</div>
-      <div class="tl-items">
-        ✓ ออกแบบ Dataverse Schema (Inspections, Items, Photos, Actions, Sites)<br>
-        ✓ สร้าง PowerApps Canvas App สำหรับ 20 Input Users<br>
-        ✓ Photo + GPS capture, Conditional Logic (Fail → Force Photo)<br>
-        ✓ Basic Scoring Formula ใน Dataverse<br>
-        ✓ Power Automate: Submit → Teams Alert อัตโนมัติ<br>
-        ✓ Power BI Dashboard พื้นฐาน (Score, Failed Items, Ranking)
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-purple">📣</div>
+      <div style="flex:1">
+        <div class="card-title">Heads Up — ประกาศข้อมูลสำคัญ</div>
+        <div class="card-sub">ส่งประกาศพร้อม Video · รูปภาพ · PDF ให้ทุกคนรับรู้พร้อมกัน</div>
       </div>
-      <span class="tl-week" style="background:var(--ms-blue-light);color:var(--ms-blue)">สัปดาห์ที่ 1–8 (2 เดือน)</span>
+      <span class="chevron open">▼</span>
     </div>
-
-    <div class="tl-item">
-      <div class="tl-dot" style="color:var(--az-blue);background:var(--az-blue)"></div>
-      <div class="tl-phase" style="color:var(--az-blue)">Phase 2</div>
-      <div class="tl-title">Databricks Integration — Real-time Scoring + Trend</div>
-      <div class="tl-items">
-        ✓ ตั้งค่า Azure Event Hub รับข้อมูลจาก Dataverse<br>
-        ✓ Spark Streaming Scoring Engine ใน Databricks<br>
-        ✓ Delta Lake Bronze/Silver/Gold Layers<br>
-        ✓ Power BI DirectQuery / Streaming Dataset<br>
-        ✓ Trend Analysis Dashboard 3–12 เดือน<br>
-        ✓ Permission (Row-Level Security) ตาม Region
+    <div class="card-body open">
+      <div style="font-size:13px;color:var(--text-muted);margin-bottom:12px;line-height:1.6">
+        Heads Up เหมาะสำหรับ <strong>ประกาศนโยบาย, แนวทางปฏิบัติ, หรือเรื่องสำคัญที่ทุกคนต้องรู้</strong> พร้อมกัน โดยสามารถแนบสื่อและตรวจสอบได้ว่าใครอ่านแล้วบ้าง
       </div>
-      <span class="tl-week" style="background:var(--az-light);color:var(--az-dark)">สัปดาห์ที่ 9–16 (2 เดือน)</span>
-    </div>
-
-    <div class="tl-item">
-      <div class="tl-dot" style="color:var(--ms-purple);background:var(--ms-purple)"></div>
-      <div class="tl-phase" style="color:var(--ms-purple)">Phase 3</div>
-      <div class="tl-title">Advanced Notification + Action Management</div>
-      <div class="tl-items">
-        ✓ Teams Adaptive Cards — Approve/Assign ได้จากใน Teams<br>
-        ✓ Escalation Logic — ถ้าไม่ตอบ 30 นาที → Escalate อัตโนมัติ<br>
-        ✓ Action Planner — มอบหมายงาน + กำหนด Due Date + ติดตาม<br>
-        ✓ Power BI Alert — แจ้งเตือนเมื่อ KPI ต่ำกว่าเกณฑ์<br>
-        ✓ Inspector Performance Dashboard
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-val" style="color:var(--purple)">PDF</div>
+          <div class="stat-lbl">แนบไฟล์ได้</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="color:var(--purple)">JPG</div>
+          <div class="stat-lbl">รูปภาพประกอบ</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="color:var(--purple)">MOV</div>
+          <div class="stat-lbl">วิดีโออธิบาย</div>
+        </div>
       </div>
-      <span class="tl-week" style="background:var(--ms-purple-light);color:var(--ms-purple)">สัปดาห์ที่ 17–22 (1.5 เดือน)</span>
-    </div>
-
-    <div class="tl-item">
-      <div class="tl-dot" style="color:var(--green);background:var(--green)"></div>
-      <div class="tl-phase" style="color:var(--green)">Phase 4</div>
-      <div class="tl-title">AI/ML + Stock Loss Integration + Full Production</div>
-      <div class="tl-items">
-        ✓ Anomaly Detection — Databricks MLflow ตรวจจับสาขาผิดปกติ<br>
-        ✓ เชื่อมต่อ Stock Loss / Transaction Sale / Inventory Data<br>
-        ✓ Predictive Scoring — คาดการณ์สาขาที่จะมีปัญหา<br>
-        ✓ Executive Mobile Dashboard (Power BI Mobile)<br>
-        ✓ UAT, Training, Go-live ทุกสาขา
-      </div>
-      <span class="tl-week" style="background:var(--green-light);color:var(--green)">สัปดาห์ที่ 23–28 (1.5 เดือน)</span>
-    </div>
-
-  </div>
-
-  <div class="hbox hbox-blue" style="margin-top:8px">
-    📅 <strong>รวมทั้งหมด: ~7 เดือน</strong> จาก Phase 1 ถึง Production · Phase 1 สามารถ Go-live ได้ภายใน 2 เดือน เพื่อเริ่มเก็บข้อมูลและใช้งานจริงก่อน แล้วค่อย Enhance ใน Phase ถัดไป
-  </div>
-
-</div>
-
-<!-- ════════ PAGE 7: COST ════════ -->
-<div id="tab-cost" class="page">
-
-  <div class="sec-label">เปรียบเทียบค่าใช้จ่าย — iAuditor vs Microsoft 365 Stack</div>
-
-  <div class="cost-grid">
-    <div class="cost-card cost-ia">
-      <div class="cost-title" style="color:#007A65">🟢 iAuditor (SafetyCulture)</div>
-      <div class="cost-price" style="color:#007A65">~$36</div>
-      <div class="cost-unit">USD/user/เดือน (Premium)</div>
-      <div class="cost-items">
-        <div class="cost-item">• Mobile App — รวมอยู่แล้ว</div>
-        <div class="cost-item">• Analytics Dashboard — รวม</div>
-        <div class="cost-item">• Actions Management — รวม</div>
-        <div class="cost-item">• ไม่มี Azure / Databricks</div>
-        <div class="cost-item">• ไม่มี Custom ML</div>
-      </div>
-      <div class="cost-total" style="color:#c5221f">
-        200 Users × $36 × 12 = <br>
-        <span style="font-size:18px">~$86,400/ปี</span><br>
-        <span style="font-size:11px;font-weight:400">(≈ 3.1 ล้านบาท/ปี)</span>
-      </div>
-    </div>
-
-    <div class="cost-card cost-ms">
-      <div class="cost-title" style="color:var(--ms-blue-dark)">🔵 Microsoft 365 Stack</div>
-      <div class="cost-price" style="color:var(--ms-blue)">~$0</div>
-      <div class="cost-unit">ค่า License เพิ่มเติม (ถ้ามี M365 E3+ อยู่แล้ว)</div>
-      <div class="cost-items">
-        <div class="cost-item">• PowerApps P2 — $20/user (ถ้าต้องการ)</div>
-        <div class="cost-item">• Power BI Pro — $10/user/เดือน</div>
-        <div class="cost-item">• Azure Databricks — Pay-per-use</div>
-        <div class="cost-item">• Teams — รวมอยู่ใน M365 แล้ว</div>
-        <div class="cost-item">• Development Cost (One-time)</div>
-      </div>
-      <div class="cost-total" style="color:var(--green)">
-        ~$15,000–40,000 (One-time Dev)<br>
-        <span style="font-size:18px">+ ~$500–2,000/เดือน</span><br>
-        <span style="font-size:11px;font-weight:400">(Azure Running Cost)</span>
+      <div class="info-box">
+        📎 <strong>ขนาดไฟล์:</strong> รองรับไม่เกิน 50 MB ต่อไฟล์ · รองรับ PDF, JPG, MOV
       </div>
     </div>
   </div>
 
-  <div class="hbox hbox-green">
-    💰 <strong>ROI:</strong> หากองค์กรมี Microsoft 365 E3/E5 อยู่แล้ว — ค่าพัฒนา One-time ~1.5 ล้านบาท คุ้มทุนภายใน <strong>6–8 เดือน</strong> เมื่อเทียบกับค่า iAuditor 3.1 ล้านบาท/ปี และยังได้ฟีเจอร์ที่มากกว่า
+  <div class="section-label">ตัวอย่างที่ใช้งานจริง — Publish แล้ว 6 Apr 2026</div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-purple">📋</div>
+      <div style="flex:1">
+        <div class="card-title">แนวทางการจัดการ Action ใน iAuditor</div>
+        <div class="card-sub">Heads Up ที่ Publish ไปแล้ว — 6 เม.ย. 2025</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="hu-card" style="border-left:3px solid var(--purple)">
+        <div class="hu-title">📌 เนื้อหาหลัก 3 จุด</div>
+        <div class="hu-desc">
+          1. <strong>Dashboard</strong> — วิธีดูสถิติ Open / Overdue และค้นหาแผนกที่มีงานค้าง<br>
+          2. <strong>Trend Identification</strong> — วิธีใช้ Analytics ระบุปัญหาที่เกิดซ้ำ<br>
+          3. <strong>Task Chat</strong> — วิธีสื่อสารภายใน Action แทน Line / Email
+        </div>
+      </div>
+      <div class="hu-meta">
+        <span class="hu-badge" style="background:var(--purple-light);color:var(--purple)">✅ Request Acknowledgment เปิดอยู่</span>
+        <span class="hu-badge" style="background:var(--green-light);color:var(--green)">💬 Comments เปิดอยู่</span>
+        <span class="hu-badge" style="background:var(--primary-light);color:var(--primary)">👍 Reactions เปิดอยู่</span>
+      </div>
+      <div class="tip" style="margin-top:10px">
+        💡 <strong>Request Acknowledgment</strong> ทำให้คุณเห็นว่าใครกด "อ่านแล้ว" และใครยังไม่ได้อ่าน — ติดตามได้แบบ Real-time
+      </div>
+    </div>
   </div>
 
-  <div class="sec-label">Team ที่ต้องการ</div>
-  <div class="feat-grid">
-    <div class="feat-card">
-      <div class="feat-icon">👨‍💻</div>
-      <div class="feat-title">PowerApps Developer (1–2 คน)</div>
-      <div class="feat-desc">สร้าง Canvas App, Dataverse Schema, Power Automate Flow</div>
+  <div class="section-label">การตั้งค่า Heads Up ที่แนะนำ</div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-purple">⚙️</div>
+      <div style="flex:1">
+        <div class="card-title">วิธีสร้าง Heads Up ที่มีประสิทธิภาพ</div>
+        <div class="card-sub">ขั้นตอนตั้งแต่ต้นจนถึง Publish</div>
+      </div>
+      <span class="chevron">▼</span>
     </div>
-    <div class="feat-card">
-      <div class="feat-icon">⚙️</div>
-      <div class="feat-title">Azure/Databricks Engineer (1 คน)</div>
-      <div class="feat-desc">ออกแบบ Pipeline, Delta Lake, Spark Streaming, Event Hub</div>
+    <div class="card-body">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">ไปที่เมนู <strong>Heads Up</strong> → กด <strong>Create</strong></div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">ตั้งชื่อและเขียนเนื้อหา → แนบ <strong>รูปภาพ / PDF / วิดีโอ</strong> ประกอบ (ไม่เกิน 50 MB)</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">เปิด <strong>Request Acknowledgment</strong> — บังคับให้ผู้รับกดยืนยันว่าอ่านแล้ว</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-text">เปิด <strong>Comments & Reactions</strong> — ให้ทีมสื่อสารกลับหรือ React ได้</div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-text">เลือก <strong>Assignees</strong> (ผู้รับ) → กด <strong>Publish</strong> → ระบบส่ง Notification ทันที</div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-text">ติดตามว่าใครอ่านแล้วจาก <strong>Completion Status</strong> ในหน้า Heads Up นั้น</div>
+      </div>
     </div>
-    <div class="feat-card">
-      <div class="feat-icon">📊</div>
-      <div class="feat-title">Power BI Developer (1 คน)</div>
-      <div class="feat-desc">ออกแบบ Dashboard, RLS, Streaming Dataset, Mobile Layout</div>
+  </div>
+
+  <div class="section-label">เปรียบเทียบ Heads Up vs Task Chat</div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="icon icon-blue">⚖️</div>
+      <div style="flex:1">
+        <div class="card-title">ใช้อะไรในสถานการณ์ไหน?</div>
+        <div class="card-sub">Heads Up vs Task Chat vs Email / Line</div>
+      </div>
+      <span class="chevron">▼</span>
     </div>
-    <div class="feat-card">
-      <div class="feat-icon">🎯</div>
-      <div class="feat-title">Business Analyst / PM (1 คน)</div>
-      <div class="feat-desc">รวบรวม Requirements, ทำ UAT, ประสานงานระหว่าง IT กับ Business</div>
+    <div class="card-body">
+      <table class="table-simple">
+        <tr>
+          <th>สถานการณ์</th>
+          <th>ใช้อะไร</th>
+        </tr>
+        <tr><td>ประกาศนโยบาย / แนวทางใหม่ให้ทุกคน</td><td style="color:var(--purple);font-weight:700">Heads Up</td></tr>
+        <tr><td>ต้องการให้ทุกคนกดยืนยันว่าอ่านแล้ว</td><td style="color:var(--purple);font-weight:700">Heads Up + Acknowledgment</td></tr>
+        <tr><td>คุยรายละเอียดการแก้ไข Action เฉพาะจุด</td><td style="color:var(--green);font-weight:700">Task Chat (ใน Action)</td></tr>
+        <tr><td>แจ้งเตือนงานที่มอบหมาย</td><td style="color:var(--primary);font-weight:700">Action Notification</td></tr>
+        <tr><td>สรุปรายงานรายวัน / รายเดือน</td><td style="color:var(--primary);font-weight:700">Analytics Export / Scheduled Report</td></tr>
+      </table>
+      <div class="highlight" style="margin-top:10px">
+        ✅ ใช้ Heads Up + Task Chat แทน Line กลุ่ม — ข้อมูลไม่หลุดหาย ค้นหาย้อนหลังได้ และผูกกับบริบทของงานนั้นตลอด
+      </div>
     </div>
   </div>
 
 </div>
-
-</div><!-- end content -->
 
 <script>
-function sw(id, btn) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-  document.getElementById('tab-' + id).classList.add('active');
-  btn.classList.add('active');
-  window.scrollTo(0, 0);
-}
-
-function tog(header) {
-  const body = header.nextElementSibling;
-  const chev = header.querySelector('.chev');
-  const open = body.classList.contains('open');
-  body.classList.toggle('open', !open);
-  chev.classList.toggle('open', !open);
-}
-
-// Auto-open first card in each page
-document.querySelectorAll('.card-header').forEach((h, i) => {
-  if (i === 0) {
-    h.nextElementSibling.classList.add('open');
-    h.querySelector('.chev').classList.add('open');
+  function switchTab(id, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo(0, 0);
   }
-});
+
+  function toggle(header) {
+    const body = header.nextElementSibling;
+    const chev = header.querySelector('.chevron');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    chev.classList.toggle('open', !isOpen);
+  }
 </script>
+
 </body>
 </html>
